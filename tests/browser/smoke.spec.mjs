@@ -66,8 +66,11 @@ test.describe("APEX Fumadocs static export verification", () => {
 
   test("preserved downloads, schemas, CNAME, and .nojekyll return 200", async ({
     request,
+    baseURL,
   }) => {
-    for (const asset of [
+    const isLocalServer =
+      !baseURL || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(baseURL);
+    const assets = [
       "/downloads/apex.PPTX",
       "/downloads/agentic-infraops.PPTX",
       "/downloads/bmit-2026.zip",
@@ -75,9 +78,12 @@ test.describe("APEX Fumadocs static export verification", () => {
       "/schemas/cost-estimate.schema.json",
       "/schemas/governance-baseline.schema.json",
       "/CNAME",
-      "/.nojekyll",
+      // GitHub Pages intentionally returns 404 for dotfiles such as /.nojekyll.
+      ...(isLocalServer ? ["/.nojekyll"] : []),
       "/architecture-explorer-graph.json",
-    ]) {
+    ];
+
+    for (const asset of assets) {
       const response = await request.get(asset);
       expect(response.status(), `Expected 200 for ${asset}`).toBe(200);
     }
