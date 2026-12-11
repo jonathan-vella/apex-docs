@@ -1,0 +1,45 @@
+---
+title: Host setup
+description: Configure VS Code, GitHub Copilot CLI, and GitHub Copilot App across Windows, WSL2, Linux, and macOS.
+---
+
+APEX runs on one shared plugin installation per host OS. Install the runtime prerequisites first, then install `apex@apex-plugins` through Copilot CLI.
+
+## Runtime prerequisites
+
+| Tool | Required version | Purpose |
+| --- | --- | --- |
+| GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
+| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
+| Python | `>=3.15` with SQLite FTS5 | Recall index and diagram generation |
+| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery, previews, and Step 6 deploy |
+| Bicep CLI | `>=0.21.0` | Bicep build, lint, and ARM preflight (when using Bicep) |
+| Terraform | `>=1.11.0` | `terraform fmt`, `validate`, and `plan` (when using Terraform) |
+| Azure Developer CLI (`azd`) | Optional | Used for `azd provision` deployments in Step 6 |
+
+## Supported hosts
+
+### GitHub Copilot CLI
+
+Run `copilot` in your repository root after installing `apex@apex-plugins`. Select the `APEX` agent or invoke skills such as `/apex-health`, `/apex-onboard`, and `/apex-waf-assess`.
+
+### Visual Studio Code
+
+Reload VS Code after running the Copilot CLI install commands. VS Code reads `~/.copilot/installed-plugins/` directly. Open Copilot Chat and select `APEX` from the agent picker.
+
+### GitHub Copilot App
+
+Open your repository in Copilot App after running the Copilot CLI install commands. Copilot App discovers the same installed plugin store and exposes `APEX`, its 12 hidden specialists, and both MCP servers.
+
+## Platform notes
+
+### Windows and WSL2
+
+Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and Azure CLI token caches. Pick one host per workspace and run both Copilot and Azure CLI inside that same host.
+
+- On Windows, install prerequisites with `winget` or the plugin setup script (`-WithAzureTools` adds Azure CLI, Bicep, Terraform, and `azd`).
+- On WSL2 and Linux, install prerequisites with `apt` or `dnf` (`--with-azure-tools` adds the Azure and IaC CLIs).
+
+### macOS
+
+Install prerequisites with Homebrew. Confirm that `python3 -c "import sqlite3; print(sqlite3.sqlite_version)"` succeeds with FTS5 enabled before running `/apex-health`.

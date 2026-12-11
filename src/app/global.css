@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/ocean.css";
+@import "fumadocs-ui/css/preset.css";
+
+:root {
+  --apex-accent: #0078d4;
+  --apex-accent-soft: rgba(0, 120, 212, 0.12);
+}
+
+.dark {
+  --apex-accent: #38bdf8;
+  --apex-accent-soft: rgba(56, 189, 248, 0.14);
+}

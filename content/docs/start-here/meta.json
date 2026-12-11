@@ -1,0 +1,9 @@
+{
+  "title": "Start here",
+  "pages": [
+    "quickstart",
+    "host-setup",
+    "repo-onboarding",
+    "migrating-from-legacy"
+  ]
+}

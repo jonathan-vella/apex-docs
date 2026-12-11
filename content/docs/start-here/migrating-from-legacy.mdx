@@ -1,0 +1,37 @@
+---
+title: Migrating from legacy APEX
+description: Move from legacy apex-accelerator template repositories and dev containers to the APEX Agent Plugin.
+---
+
+Legacy APEX required cloning the `apex-accelerator` template repository and running inside a pinned dev container with copied `.github/agents/`, `.github/instructions/`, and `.github/skills/` folders.
+
+APEX vNext replaces that model with a single Agent Plugins 1.0.0 package (`apex@apex-plugins`) installed into your Copilot host.
+
+## What changed
+
+| Area | Legacy APEX (`apex-accelerator`) | APEX vNext (`apex@apex-plugins`) |
+| --- | --- | --- |
+| Distribution | Template repository clone | Two-command Copilot CLI plugin install |
+| Dev container | Required for tools and scripts | Optional; runs natively on Windows, WSL2, Linux, macOS |
+| Updates | Manual template sync or rebase | `copilot plugin update apex@apex-plugins` |
+| Agents | Multiple visible numbered agents (`01-Orchestrator`, `02-Requirements`, etc.) | One visible `APEX` orchestrator + 12 hidden specialists + `rubber-duck` |
+| MCP servers | Workspace `.vscode/mcp.json` | Bundled `plugins/apex/mcp.json` (`apex-mcp` + read-only `apex-azure-mcp`) |
+| Repo setup | Mandatory template files | Opt-in `/apex-onboard` modules |
+
+## Migration steps
+
+1. Install the plugin on your host:
+
+```bash
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin install apex@apex-plugins
+```
+
+2. Run `/apex-health` in your repository to verify Node.js `26 LTS`, Python `3.15+` with FTS5, and both MCP servers.
+3. Keep your existing `agent-output/<project>/` and `infra/` folders. APEX reads existing project artifacts in place.
+4. Remove copied legacy `.github/agents/` and `.vscode/mcp.json` entries for APEX once you confirm the plugin loads cleanly, so old numbered agents do not duplicate the plugin agents.
+5. Run `/apex-onboard` if you want to opt into `governance-baseline`, `git-hooks`, or `ci-iac-validation`.
+
+## Legacy documentation snapshot
+
+The final Astro and Starlight documentation baseline is preserved on the `legacy-astro` branch and `legacy-astro-final` tag in `jonathan-vella/apex-docs`.

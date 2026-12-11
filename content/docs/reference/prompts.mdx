@@ -1,0 +1,53 @@
+---
+title: Prompt reference
+description: Practical prompts for starting delivery workflows, resuming sessions, running WAF assessments, and validating repositories.
+---
+
+Start every session with clear workload constraints, target region, and IaC preference so `APEX` can capture Step 1 requirements in fewer turns.
+
+## Delivery workflow prompts
+
+### Start a new workload
+
+```text
+@APEX Design a private-endpoint Azure Container Apps workload in swedencentral using Bicep (AVM).
+Target budget: $800/month. Production SLA: 99.9%. Require managed identity and Key Vault for secrets.
+```
+
+### Resume an existing project
+
+```text
+/apex-resume
+```
+
+`APEX` reads `agent-output/<project>/_meta/00-session-state.json`, checks pending gates, and continues from the active step.
+
+### Switch IaC tool before Step 4
+
+```text
+Use Terraform (AVM-TF) for Step 4 and Step 5 instead of Bicep. Keep the approved Step 2 architecture and Step 3.5 governance constraints.
+```
+
+## Standalone skill prompts
+
+### Read-only WAF assessment
+
+```text
+/apex-waf-assess Run an azure-mode WAF and cost assessment for subscription <subscription-id> covering resource groups rg-prod-core and rg-prod-data.
+```
+
+### RFI or RFP pursuit package
+
+```text
+/apex-rfi-rfp Build a compliance matrix and retail-priced BoQ from the customer questionnaire in inputs/rfp-requirements.xlsx. Keep the original workbook untouched.
+```
+
+### Repository onboarding and health
+
+```text
+/apex-onboard Preview governance-baseline and ci-iac-validation modules for this repository.
+```
+
+```text
+/apex-health Check plugin runtime, Python FTS5, and MCP server status.
+```

@@ -1,0 +1,24 @@
+---
+title: Standalone WAF assessment
+description: Run read-only Well-Architected Framework, topology, and cost assessments with /apex-waf-assess.
+---
+
+`/apex-waf-assess` runs a terminal, read-only assessment of an existing workload. It does not transition into IaC generation or cloud deployment.
+
+## Supported sources
+
+Specify one of three inspection sources when starting `/apex-waf-assess`:
+
+- **`azure`:** Queries live Azure subscriptions and resource groups through read-only `apex-azure-mcp` namespaces.
+- **`iac`:** Inspects existing Bicep or Terraform files in the repository without live Azure queries.
+- **`combined`:** Reconciles repository IaC against live Azure estate state to highlight drift.
+
+## Deliverables
+
+A completed assessment bundle writes structured Markdown, JSON schema-validated records, and SVG diagrams under `agent-output/<project>/`:
+
+- **Five-pillar WAF posture:** Bounded scores across Reliability, Security, Cost Optimization, Operational Excellence, and Performance Efficiency based only on observed controls.
+- **Existing-state architecture diagram:** Mandatory Python-generated topology and inventory views.
+- **Cost report and charts:** Closed-month ActualCost and AmortizedCost breakdown separated from Forecast projections.
+- **Prioritized action register:** Nonbinding remediation items validated against `assessment-action-register.schema.json`.
+- **Adversarial review:** Independent `rubber-duck` review findings recorded through `apex_review` before bundle sign-off.

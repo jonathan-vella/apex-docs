@@ -1,0 +1,28 @@
+---
+title: Frequently asked questions
+description: Answers to common questions about installing, running, and governing APEX vNext.
+---
+
+## Do I still need the `apex-accelerator` template repository or dev container?
+
+No. APEX vNext ships as a single GitHub Copilot Agent Plugin (`apex@apex-plugins`). Install it once with Copilot CLI and use it in any existing repository on Windows, WSL2, Linux, or macOS.
+
+## Why should I install via Copilot CLI even if I use VS Code or Copilot App?
+
+Copilot CLI writes the plugin into `~/.copilot/installed-plugins/`. VS Code and Copilot App read that same directory. Installing a second copy through VS Code can create duplicate agent registrations.
+
+## Can APEX deploy to Azure without my permission?
+
+No. `apex-azure-mcp` runs strictly read-only, `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands until Step 6 is `in_progress`, and Step 6 requires a preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval.
+
+## Why are 12 specialists hidden?
+
+Keeping `APEX` as the single visible orchestrator prevents out-of-order execution and ensures every stage transition passes through `apex_session` state tracking and `apex_review` gates.
+
+## Where does APEX store my tenant's Azure Policy data?
+
+Live policy responses stay in `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<workspace-digest>/`, outside your repository and outside the FTS5 recall cache. If you want an offline baseline in Git, opt into `actions/governance-baseline` in a private repository.
+
+## How do I update APEX?
+
+Run `copilot plugin update apex@apex-plugins` in your terminal, then run `/apex-health` to verify the new version and MCP servers.

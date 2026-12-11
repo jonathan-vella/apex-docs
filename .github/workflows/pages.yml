@@ -1,6 +1,4 @@
-# Publishes to https://apexops.pro. Live since the Pages/domain cutover
-# completed September 22, 2026 (see README#hosting-cutover); gated by the
-# DOCS_PUBLISH_ENABLED repository variable.
+# Publishes to https://apexops.pro. Gated by the DOCS_PUBLISH_ENABLED repository variable.
 name: Publish Documentation
 on:
   push:
@@ -27,19 +25,14 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-      - run: sudo apt-get update && sudo apt-get install -y graphviz
-      - run: npm run test:setup
-      - run: npm run source:prepare
-      - run: npm run build && npm run check:links && npm test
+      - run: npm run build
+      - run: npm run check:links
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: out
       - uses: actions/deploy-pages@v5
         id: deploy
       - name: Live read-only acceptance

@@ -1,0 +1,58 @@
+---
+title: Agent Plugins 1.0.0 architecture
+description: Layout of plugins/apex/plugin.json, marketplace.json, agents, skills, hooks, and bundled MCP servers.
+---
+
+APEX ships as a single Agent Plugins 1.0.0 package from `jonathan-vella/apex-plugins`. Every agent profile, skill, safety hook, JSON schema, and MCP server declaration travels together in versioned release tags.
+
+## Package layout
+
+```text
+.github/plugin/marketplace.json
+actions/governance-baseline/
+  action.yml
+plugins/apex/
+  plugin.json
+  mcp.json
+  com.github.copilot/
+    agents/
+      apex.agent.md
+      requirements.agent.md
+      architect.agent.md
+      design.agent.md
+      governance.agent.md
+      iac-planner.agent.md
+      codegen.agent.md
+      deploy.agent.md
+      as-built.agent.md
+      cost-estimate-subagent.agent.md
+      iac-validate-subagent.agent.md
+      iac-preview-subagent.agent.md
+      policy-precheck-subagent.agent.md
+    hooks/
+      hooks.json
+  skills/
+    <skill-name>/SKILL.md
+```
+
+## Key files
+
+- **`plugins/apex/plugin.json`:** Declares the plugin `name` (`apex`), release version, metadata, and Copilot extension entry points.
+- **`.github/plugin/marketplace.json`:** Catalogs available plugin versions for `copilot plugin marketplace add jonathan-vella/apex-plugins`.
+- **`plugins/apex/mcp.json`:** Registers `apex-mcp` and `apex-azure-mcp` as stdio MCP servers launched automatically by the Copilot host.
+- **`com.github.copilot/agents/*.agent.md`:** Defines 1 visible orchestrator (`apex`) and 12 hidden specialists.
+- **`skills/<name>/SKILL.md`:** Provides 41 focused skills (at release `v1.5.1`), covering Azure services, IaC patterns, diagrams, onboarding, WAF assessments, and RFI/RFP workflows.
+- **`com.github.copilot/hooks/hooks.json`:** Wires `pretool-guard.mjs` to the `preToolUse` hook across platforms.
+
+## Published JSON schemas
+
+APEX validates workflow contracts against JSON schemas published under `https://apexops.pro/schemas/*.schema.json`:
+
+- [`session-state.schema.json`](/schemas/session-state.schema.json)
+- [`iac-contract.schema.json`](/schemas/iac-contract.schema.json)
+- [`iac-handoff.schema.json`](/schemas/iac-handoff.schema.json)
+- [`cost-estimate.schema.json`](/schemas/cost-estimate.schema.json)
+- [`governance-baseline.schema.json`](/schemas/governance-baseline.schema.json)
+- [`governance-constraints.schema.json`](/schemas/governance-constraints.schema.json)
+- [`deployment-preview.schema.json`](/schemas/deployment-preview.schema.json)
+- [`assessment-action-register.schema.json`](/schemas/assessment-action-register.schema.json)

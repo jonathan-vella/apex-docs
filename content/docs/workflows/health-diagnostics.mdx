@@ -1,0 +1,37 @@
+---
+title: Health and diagnostics
+description: Check plugin installation, Node.js, Python FTS5, apex-mcp, and apex-azure-mcp status with /apex-health.
+---
+
+Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between Windows and WSL2, or hit an MCP startup error.
+
+## What `/apex-health` checks
+
+| Check | Expected state |
+| --- | --- |
+| Plugin install | `apex` loaded from `~/.copilot/installed-plugins/` |
+| Node.js | `26 LTS` (`>=26.13.1`) on `PATH` |
+| Python + SQLite FTS5 | `>=3.15` with `fts5` compile option enabled |
+| `apex-mcp` | Local stdio server responds with 8 tools |
+| `apex-azure-mcp` | `@azure/mcp@3.0.0` launches in `--mode namespace --read-only` across 44 namespaces |
+| Azure CLI (`az`) | Checked only when you request live Azure verification |
+
+## Common issues and fixes
+
+### Duplicate agents in VS Code
+
+**Cause:** Installing the plugin in Copilot CLI and again via VS Code UI.
+
+**Fix:** Remove the duplicate install so only `~/.copilot/installed-plugins/` remains, then reload VS Code.
+
+### Windows vs. WSL2 mismatch
+
+**Cause:** Installing the plugin in Windows PowerShell while opening the repository in WSL2 (or the reverse).
+
+**Fix:** Run both `copilot plugin install` and `az login` inside the same host environment where your editor or CLI runs.
+
+### `pretool-guard.mjs` blocked a command
+
+**Cause:** A mutating `az`, `azd`, or `terraform` command ran while Step 6 was not `in_progress`.
+
+**Fix:** Complete Steps 4 and 5, run preview and policy prechecks, and record explicit approval in Step 6 before running deployment writes.
