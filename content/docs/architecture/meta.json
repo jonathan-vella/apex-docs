@@ -1,0 +1,11 @@
+{
+  "title": "Architecture",
+  "pages": [
+    "plugin-architecture",
+    "mcp-servers",
+    "storage-contract",
+    "pricing-engine",
+    "security-guard",
+    "explorer"
+  ]
+}

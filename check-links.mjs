@@ -3,7 +3,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { SITE_BASE } from "./src/data/siteConfig.mjs";
 
 function htmlFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -12,7 +11,7 @@ function htmlFiles(directory) {
   });
 }
 
-export function checkLinks(directory, { origin = "https://apexops.pro", base = SITE_BASE } = {}) {
+export function checkLinks(directory, { origin = "https://apexops.pro", base = "" } = {}) {
   const root = resolve(directory);
   const pages = new Map();
   for (const file of htmlFiles(root)) {
@@ -80,7 +79,7 @@ export function checkLinks(directory, { origin = "https://apexops.pro", base = S
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { checked, failures } = checkLinks(resolve(dirname(fileURLToPath(import.meta.url)), "dist"));
+  const { checked, failures } = checkLinks(resolve(dirname(fileURLToPath(import.meta.url)), "out"));
   for (const failure of failures) {
     console.error(`${failure.page}: ${failure.href}\n  ${failure.reason}`);
   }

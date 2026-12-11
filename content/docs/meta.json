@@ -1,0 +1,10 @@
+{
+  "title": "APEX Documentation",
+  "pages": [
+    "index",
+    "start-here",
+    "workflows",
+    "architecture",
+    "reference"
+  ]
+}

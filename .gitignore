@@ -1,8 +1,12 @@
 node_modules/
 dist/
+out/
+.next/
+.source/
 .astro/
 .apex-source/
 playwright-report/
 test-results/
 __pycache__/
 .venv/
+next-env.d.ts

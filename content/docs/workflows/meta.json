@@ -1,0 +1,9 @@
+{
+  "title": "Workflows",
+  "pages": [
+    "delivery",
+    "waf-assessment",
+    "rfi-rfp",
+    "health-diagnostics"
+  ]
+}

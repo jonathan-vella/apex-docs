@@ -1,0 +1,51 @@
+---
+title: Quickstart
+description: Install APEX with two GitHub Copilot CLI commands and verify your environment.
+---
+
+Install APEX once through GitHub Copilot CLI. VS Code and GitHub Copilot App read the same `~/.copilot/installed-plugins/` directory automatically.
+
+## 1. Install the plugin
+
+Run these two commands in a terminal with GitHub Copilot CLI `1.0.115` or newer:
+
+```bash
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin install apex@apex-plugins
+```
+
+If your organization mirrors `github/awesome-copilot`, you can install from that catalog instead:
+
+```bash
+copilot plugin marketplace add github/awesome-copilot
+copilot plugin install apex@awesome-copilot
+```
+
+Do not install a second copy inside VS Code after installing through Copilot CLI. Duplicate installs cause conflicting agent registrations.
+
+## 2. Verify runtime health
+
+Open any repository in Copilot CLI, VS Code, or Copilot App and run:
+
+```text
+/apex-health
+```
+
+The health check inspects:
+
+- Plugin manifest and version
+- Node.js runtime (`26 LTS`, `>=26.13.1`)
+- Python runtime (`3.15+` with SQLite FTS5)
+- `apex-mcp` stdio startup and 8 tools
+- `apex-azure-mcp` (`@azure/mcp@3.0.0`) read-only launch across 44 namespaces
+
+Azure CLI login is probed only when you ask for live Azure checks.
+
+## 3. Start a workflow
+
+Pick an entry point based on your task:
+
+- **Deliver new or updated infrastructure.** Select the `APEX` agent and describe your workload, region, and IaC preference (`bicep` or `terraform`), or run `/apex-start`.
+- **Assess an existing estate.** Run `/apex-waf-assess` for a read-only Well-Architected Framework and cost review.
+- **Prepare a customer pursuit.** Run `/apex-rfi-rfp` to generate compliance matrices and verify BoQ pricing.
+- **Onboard a repository.** Run `/apex-onboard` to add governance baselines, git hooks, or CI validation workflows.

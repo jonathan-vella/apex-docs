@@ -1,0 +1,20 @@
+---
+title: Three-store storage contract
+description: Separation of repository project state, derived FTS5 recall caches, and private Azure policy state.
+---
+
+APEX separates persistent workflow artifacts, rebuildable search caches, and sensitive tenant policy data into three distinct locations.
+
+## Store locations
+
+| Store | Path | Committed to Git? | Purpose |
+| --- | --- | --- | --- |
+| Project state | `<workspace>/agent-output/<project>/_meta/00-session-state.json` | Optional per team policy | Authoritative workflow stage, gate decisions, and artifact references |
+| Derived FTS5 cache | `${PLUGIN_DATA}/recall/<sha256(realpath(workspace))[:16]>.db` | Never | Local SQLite FTS5 index built from workspace artifacts for fast recall |
+| Private policy scope | `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<workspace-digest>/` | Never | Tenant and subscription Azure Policy discovery output kept outside repo and cache |
+
+## Contract rules
+
+1. **Project state is portable.** Deleting the recall cache never loses workflow progress because `00-session-state.json` and the Markdown/JSON artifacts in `agent-output/<project>/` are the source of truth.
+2. **Recall cache is derived and rebuildable.** `apex_session` indexes workspace files into SQLite FTS5 using a 16-character SHA-256 digest of the canonical workspace path so multiple worktrees do not collide.
+3. **Private governance stays out of the repo.** Raw subscription IDs, management group hierarchies, and live policy responses stay under XDG state unless a team explicitly opts into `actions/governance-baseline` in a private repository.

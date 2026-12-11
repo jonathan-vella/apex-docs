@@ -1,0 +1,17 @@
+---
+title: RFI and RFP pursuit packages
+description: Generate compliance matrices, ROM/BoQ estimates, and audited Excel workbooks with /apex-rfi-rfp.
+---
+
+`/apex-rfi-rfp` prepares technical responses for customer RFIs, RFPs, and BAFO packages without altering customer source files.
+
+## What `/apex-rfi-rfp` produces
+
+- **Compliance matrix:** Maps each customer requirement to an Azure capability, compliance status, and verifiable Microsoft documentation reference.
+- **ROM and Bill of Quantities (BoQ):** Verifies Azure SKUs and monthly pricing through the deterministic `apex_cost` engine rather than manual estimates.
+- **Workbook audit:** Inspects generated Excel workbooks for broken formulas, hardcoded overrides, and OOXML structure issues.
+- **Preserved originals:** Keeps customer source documents untouched in their input folder and writes generated artifacts under `agent-output/<project>/`.
+
+## Review controls
+
+Pursuit packages run through adversarial `rubber-duck` review before export. Findings are logged via `apex_review` so reviewers can verify every pricing figure and compliance claim against its source.

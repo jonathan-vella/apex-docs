@@ -1,0 +1,19 @@
+---
+title: Deterministic 2-call pricing engine
+description: How apex_cost queries the Azure Retail Prices API with 24-hour local caching, meter hashes, and 6-decimal rounding.
+---
+
+APEX never relies on LLM memory for Azure pricing. Step 2 (`cost-estimate-subagent`) and `/apex-rfi-rfp` call `apex_cost` to compute reproducible monthly and hourly totals from Microsoft's public Retail Prices API.
+
+## Two-call flow
+
+1. **`fetch_catalog`:** Queries `https://prices.azure.com/api/retail/prices` for the target region, currency, and SKU meters, storing verified rate quotes in a 24-hour local cache.
+2. **`build_and_publish`:** Applies quantities, hours, and pricing tiers against the fetched meter records, computes meter evidence hashes, and emits `cost-estimate.json` plus Markdown cost tables.
+
+When valid cached rate evidence already exists within the 24-hour window, `apex_cost` can complete with zero live network calls while preserving the exact meter hashes.
+
+## Determinism guarantees
+
+- **Public retail source only:** Uses live Microsoft Retail Prices API rates (`retail-rate-quote.schema.json`), never guessed unit prices.
+- **Six-decimal rounding:** Normalizes floating-point arithmetic with `Math.round((value + Number.EPSILON) * 1e6) / 1e6` so repeated runs produce identical totals across platforms.
+- **Schema-validated output:** Validates estimates against [`cost-estimate.schema.json`](/schemas/cost-estimate.schema.json) before Step 2 sign-off.

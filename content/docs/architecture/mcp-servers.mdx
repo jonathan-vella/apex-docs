@@ -1,0 +1,27 @@
+---
+title: MCP servers
+description: Reference for the 8 apex-mcp tools and the 44 read-only apex-azure-mcp namespaces.
+---
+
+`plugins/apex/mcp.json` bundles two stdio MCP servers: `apex-mcp` for deterministic local workflow operations and `apex-azure-mcp` for read-only Azure discovery.
+
+## `apex-mcp` (8 tools)
+
+| Tool | Responsibility |
+| --- | --- |
+| `apex_session` | Reads and updates `00-session-state.json`, enforces stage gates, and queries FTS5 recall |
+| `apex_review` | Runs adversarial review preflight, records `rubber-duck` findings, and validates closures |
+| `apex_requirements` | Validates requirement prompts, answers, and `01-requirements.md` structure |
+| `apex_cost` | Executes the 2-call deterministic Azure Retail Prices API pricing engine |
+| `apex_iac` | Validates IaC contracts, lint/build outputs, and `what-if` or `terraform plan` previews |
+| `apex_catalog` | Serves offline AVM module metadata, deprecation records, and workflow catalog data |
+| `apex_governance` | Parses Azure Policy assignments, baselines, and constraint artifacts |
+| `apex_health` | Reports plugin version, Node.js, Python FTS5, and MCP server launch status |
+
+## `apex-azure-mcp` (44 read-only namespaces)
+
+`apex-azure-mcp` pins `@azure/mcp@3.0.0` and launches with `--mode namespace --read-only`. Keeping MCP strictly read-only ensures discovery agents cannot mutate Azure resources. Cloud writes remain isolated to Step 6 after preview, live L3 policy precheck, and explicit human approval.
+
+The 44 enabled namespaces are:
+
+`documentation`, `get_azure_bestpractices`, `aks`, `applens`, `appservice`, `role`, `azurebackup`, `azureterraform`, `azureterraformbestpractices`, `acr`, `advisor`, `bicepschema`, `cloudarchitect`, `compute`, `containerapps`, `cosmos`, `deploy`, `eventgrid`, `eventhubs`, `fileshares`, `functionapp`, `functions`, `quota`, `monitor`, `applicationinsights`, `mysql`, `optimization`, `policy`, `postgres`, `pricing`, `redis`, `resiliency`, `resourcehealth`, `servicebus`, `sql`, `storage`, `storagesync`, `virtualdesktop`, `wellarchitectedframework`, `workbooks`, `kusto`, `subscription_list`, `group_list`, `group_resource_list`.

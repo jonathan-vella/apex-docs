@@ -1,0 +1,44 @@
+---
+title: Repo onboarding
+description: Add optional governance baselines, git hooks, repo hygiene, and CI IaC validation with /apex-onboard and actions/governance-baseline.
+---
+
+APEX works in any existing repository without scaffolding. When a team wants repeatable governance baselines or CI checks, run `/apex-onboard`.
+
+## Using `/apex-onboard`
+
+`/apex-onboard` is opt-in, preview-first, and re-runnable. It runs `tools/scripts/apex-onboard.mjs` in dry-run mode first so you review every planned file before applying changes. It can also initialize Git and, with explicit confirmation, create a GitHub repository.
+
+Selectable modules:
+
+| Module | What it adds |
+| --- | --- |
+| `governance-baseline` | Workflow calling `actions/governance-baseline` to export compressed Azure Policy assignments |
+| `git-hooks` | Pre-commit validation hooks for IaC and schema checks |
+| `repo-hygiene` | `.gitignore`, `.gitattributes`, and workspace defaults for `agent-output/` |
+| `copilot-hooks` | Repository hook wiring aligned with `pretool-guard.mjs` |
+| `ci-iac-validation` | Pull request checks for Bicep build/lint or Terraform fmt/validate |
+
+## `actions/governance-baseline` GitHub Action
+
+`actions/governance-baseline/action.yml` is a composite GitHub Action shipped in `jonathan-vella/apex-plugins`. It discovers management-group and subscription Azure Policy assignments, validates the output against `governance-baseline.schema.json`, and writes a compressed JSON baseline so Step 3.5 can reconcile Deny and Modify policies offline.
+
+### Inputs
+
+| Input | Required | Default | Description |
+| --- | --- | --- | --- |
+| `management-group-id` | Yes | None | Root Azure Management Group ID to scan |
+| `output-path` | No | `.github/data/governance-policy-baseline.json.gz` | Destination path for the compressed baseline |
+| `python-version` | No | `3.15` | Python version used by the baseline exporter |
+| `allow-public-repo` | No | `false` | Fails closed on public repositories unless set to `true` |
+| `skip-subscriptions` | No | Empty | Comma-separated subscription IDs to exclude |
+
+### Outputs
+
+- `coverage-status`: Summary coverage state for the scanned hierarchy
+- `subscriptions-discovered`: Count of subscriptions found under the management group
+- `subscriptions-processed`: Count of subscriptions successfully scanned
+- `total-findings`: Total policy assignments captured
+- `total-blockers`: Count of Deny or blocking policy assignments
+- `changed`: Whether the output file changed compared to the previous baseline
+- `output-path`: Path to the generated `.json.gz` baseline
