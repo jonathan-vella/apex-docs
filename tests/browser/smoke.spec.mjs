@@ -87,12 +87,12 @@ test.describe("APEX Fumadocs static export verification", () => {
     expect(schema.type).toBe("object");
   });
 
-  test("Architecture Explorer loads v1.4.4 graph and filters nodes", async ({
+  test("Architecture Explorer loads v1.5.1 graph and filters nodes", async ({
     page,
   }) => {
     await page.goto("/docs/architecture/explorer/");
     const explorer = page.getByTestId("architecture-explorer");
-    await expect(explorer).toContainText("jonathan-vella/apex-plugins@v1.4.4");
+    await expect(explorer).toContainText("jonathan-vella/apex-plugins@v1.5.1");
     await explorer.getByRole("button", { name: /^apex-mcp tool \(8\)$/i }).click();
     await expect(explorer.getByRole("button", { name: /apex_cost/i })).toBeVisible();
   });

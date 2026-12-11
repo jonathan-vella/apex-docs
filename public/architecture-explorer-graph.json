@@ -1,9 +1,9 @@
 {
   "schemaVersion": "2.0.0",
   "sourceRepository": "jonathan-vella/apex-plugins",
-  "sourceTag": "v1.4.4",
-  "pluginVersion": "1.4.4",
-  "generatedAt": "2026-12-11T10:08:23.635Z",
+  "sourceTag": "v1.5.1",
+  "pluginVersion": "1.5.1",
+  "generatedAt": "2026-12-11T10:42:01.034Z",
   "categories": [
     {
       "id": "orchestrator",
@@ -21,7 +21,7 @@
       "id": "skill",
       "label": "Skill",
       "color": "#047857",
-      "count": 36
+      "count": 41
     },
     {
       "id": "mcp",
@@ -48,7 +48,7 @@
       "count": 1
     }
   ],
-  "nodeCount": 61,
+  "nodeCount": 66,
   "edgeCount": 32,
   "nodes": [
     {
@@ -58,7 +58,7 @@
       "description": "Coordinate approved Azure platform work in VS Code Copilot. Recover project state, collect material decisions, delegate bounded specialist tasks and preserve reviews, governance and consequential approvals.",
       "path": "plugins/apex/com.github.copilot/agents/apex.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/apex.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/apex.agent.md"
       }
     },
     {
@@ -68,7 +68,7 @@
       "description": "Expert Architect providing guidance using Azure Well-Architected Framework principles and Microsoft best practices. Evaluates decisions against WAF pillars and generates Azure MCP-priced cost estimates.",
       "path": "plugins/apex/com.github.copilot/agents/architect.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/architect.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/architect.agent.md"
       }
     },
     {
@@ -78,7 +78,7 @@
       "description": "Generate evidence-led as-built documentation, deployed SKU drift and cost estimates in VS Code Copilot. Query actual state; preserve planned decisions and report gaps without repairing infrastructure.",
       "path": "plugins/apex/com.github.copilot/agents/as-built.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/as-built.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/as-built.agent.md"
       }
     },
     {
@@ -88,7 +88,7 @@
       "description": "Unified Azure IaC CodeGen specialist for both Bicep (AVM) and Terraform (AVM-TF). Generates near-production-ready IaC from approved Step 4 contracts, runs validation and provider gates, and emits 05-iac-handoff.json. Step 5 of the APEX workflow.",
       "path": "plugins/apex/com.github.copilot/agents/codegen.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/codegen.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/codegen.agent.md"
       }
     },
     {
@@ -98,7 +98,7 @@
       "description": "Azure cost estimation subagent. Uses Azure MCP pricing (pricing_get) retail data only, then returns a structured cost breakdown through a file-based contract.",
       "path": "plugins/apex/com.github.copilot/agents/cost-estimate-subagent.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/cost-estimate-subagent.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/cost-estimate-subagent.agent.md"
       }
     },
     {
@@ -108,7 +108,7 @@
       "description": "Executes approved Azure deployments for both Bicep (azd provision) and Terraform (saved plan apply). Verifies handoff, preview, live L3 policy precheck, and explicit human approval before any cloud write. Step 6 of the APEX workflow.",
       "path": "plugins/apex/com.github.copilot/agents/deploy.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/deploy.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/deploy.agent.md"
       }
     },
     {
@@ -118,7 +118,7 @@
       "description": "Step 3 — Design Artifacts. Generates code-based Python architecture diagrams and Architecture Decision Records for approved Azure designs. Optional in delivery mode; existing-state diagram is mandatory in standalone assessment mode.",
       "path": "plugins/apex/com.github.copilot/agents/design.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/design.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/design.agent.md"
       }
     },
     {
@@ -128,7 +128,7 @@
       "description": "Azure governance discovery agent. Queries Azure Policy assignments via REST API (incl. management-group-inherited policies), classifies effects, produces governance constraint artifacts, and runs adversarial review. Step 3.5: after Architecture, before IaC Planning.",
       "path": "plugins/apex/com.github.copilot/agents/governance.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/governance.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/governance.agent.md"
       }
     },
     {
@@ -138,7 +138,7 @@
       "description": "Expert Azure IaC planner that creates comprehensive machine-readable implementation plans. Consults Microsoft documentation, evaluates Azure Verified Modules (Bicep or Terraform), designs full infrastructure solutions with architecture diagrams. Routes by decisions.iac_tool.",
       "path": "plugins/apex/com.github.copilot/agents/iac-planner.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/iac-planner.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/iac-planner.agent.md"
       }
     },
     {
@@ -148,7 +148,7 @@
       "description": "Unified IaC deployment preview subagent for Bicep (az deployment what-if) and Terraform (terraform plan). Runs token validation, structured JSON preview parsing via apex_iac(summarize_preview), classifies create/update/destroy/replace/deploy/ignore changes, and surfaces destructive ops and policy violations.",
       "path": "plugins/apex/com.github.copilot/agents/iac-preview-subagent.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/iac-preview-subagent.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/iac-preview-subagent.agent.md"
       }
     },
     {
@@ -158,7 +158,7 @@
       "description": "Unified IaC validation subagent for Bicep and Terraform. Runs lint/build or fmt/validate first, then reviews AVM standards, naming, security baseline, rendered SKU defaults, RBAC, and governance L2. Returns PASS/FAIL + APPROVED/NEEDS_REVISION/FAILED verdict.",
       "path": "plugins/apex/com.github.copilot/agents/iac-validate-subagent.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/iac-validate-subagent.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/iac-validate-subagent.agent.md"
       }
     },
     {
@@ -168,7 +168,7 @@
       "description": "Live Azure Policy precheck subagent (L3). Cross-checks live policy state vs governance constraints, runs what-if/plan validation, returns deterministic deploy_gate (PROCEED|BLOCK) + status (CLEAN|INFORMATIONAL|BLOCKED|FAILED) for Deploy.",
       "path": "plugins/apex/com.github.copilot/agents/policy-precheck-subagent.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/policy-precheck-subagent.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/policy-precheck-subagent.agent.md"
       }
     },
     {
@@ -178,7 +178,7 @@
       "description": "Researches and captures Azure platform engineering project requirements",
       "path": "plugins/apex/com.github.copilot/agents/requirements.agent.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/agents/requirements.agent.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/agents/requirements.agent.md"
       }
     },
     {
@@ -188,7 +188,17 @@
       "description": "Adapt the CoE archetype (Contoso University platform) project into the member's APEX repo, check the member's Azure Policy against the packaged set and preview the azd deployment. Use /apex-adapt-archetype in the built-in agent, not APEX. Never deploys.",
       "path": "plugins/apex/skills/apex-adapt-archetype/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-adapt-archetype/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-adapt-archetype/SKILL.md"
+      }
+    },
+    {
+      "id": "skill:apex-airunway-aks-setup",
+      "category": "skill",
+      "label": "apex-airunway-aks-setup",
+      "description": "**WORKFLOW SKILL** — Set up AI Runway on AKS from bare cluster to running model: cluster verification, controller install, GPU assessment, provider setup (KAITO, Dynamo, KubeRay), and first deployment. WHEN: \"setup AI Runway\", \"install AI Runway\", \"airunway setup\", \"deploy model to AKS\", \"GPU inference on AKS\", \"KAITO setup on AKS\", \"run LLM on AKS\", \"vLLM on AKS\", \"AI Runway controller\". DO NOT USE FOR: Day-0 AKS cluster architecture (apex-azure-kubernetes), AKS troubleshooting (apex-azure-diagnostics).",
+      "path": "plugins/apex/skills/apex-airunway-aks-setup/SKILL.md",
+      "links": {
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-airunway-aks-setup/SKILL.md"
       }
     },
     {
@@ -198,7 +208,17 @@
       "description": "**ANALYSIS SKILL** — Creates Azure Architecture Decision Records (ADRs) with WAF pillar mapping, alternatives, and consequences. WHEN: \"create ADR\", \"document decision\", \"architecture decision record\", \"record why we chose\", \"WAF pillar justification\", \"trade-off analysis\". DO NOT USE FOR: IaC code (06b/06t agents), diagrams (apex-python-diagrams), cost estimates (cost-estimate-subagent).",
       "path": "plugins/apex/skills/apex-azure-adr/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-adr/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-adr/SKILL.md"
+      }
+    },
+    {
+      "id": "skill:apex-azure-aigateway",
+      "category": "skill",
+      "label": "apex-azure-aigateway",
+      "description": "**WORKFLOW SKILL** — Configure Azure API Management as an AI Gateway for AI models, MCP tools, and agents. WHEN: \"semantic caching\", \"token limit\", \"content safety\", \"load balancing\", \"AI model governance\", \"MCP rate limiting\", \"jailbreak detection\", \"add Azure OpenAI backend\", \"add AI Foundry model\", \"test AI gateway\", \"LLM policies\", \"token metrics\". DO NOT USE FOR: provisioning new APIM instances (apex-azure-prepare or /apex-start).",
+      "path": "plugins/apex/skills/apex-azure-aigateway/SKILL.md",
+      "links": {
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-aigateway/SKILL.md"
       }
     },
     {
@@ -208,7 +228,7 @@
       "description": "**UTILITY SKILL** — Artifact template structures, H2 compliance rules, and documentation styling for agent outputs (Steps 1-7). WHEN: \"generate artifact\", \"check H2 structure\", \"artifact template\", \"step 7 as-built\". DO NOT USE FOR: Azure resource configuration (apex-azure-defaults), Bicep/Terraform patterns (apex-azure-bicep-patterns or apex-terraform-patterns).",
       "path": "plugins/apex/skills/apex-azure-artifacts/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-artifacts/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-artifacts/SKILL.md"
       }
     },
     {
@@ -218,7 +238,7 @@
       "description": "**UTILITY SKILL** — Reusable Azure Bicep patterns: hub-spoke, private endpoints, diagnostics, AVM composition. WHEN: \"hub-spoke Bicep\", \"private endpoint module\", \"diagnostic settings\", \"AVM Bicep composition\". DO NOT USE FOR: Terraform code (apex-terraform-patterns), architecture decisions (apex-azure-adr), troubleshooting, diagrams (apex-python-diagrams).",
       "path": "plugins/apex/skills/apex-azure-bicep-patterns/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-bicep-patterns/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-bicep-patterns/SKILL.md"
       }
     },
     {
@@ -228,7 +248,7 @@
       "description": "**WORKFLOW SKILL** — Assess and migrate cross-cloud workloads to Azure: assessments and code conversion from AWS, GCP, Heroku, Kubernetes or Spring. WHEN: \"migrate Lambda to Azure Functions\", \"migrate AWS to Azure\", \"migrate Heroku to App Service\", \"migrate GKE to Container Apps\", \"migration readiness report\". DO NOT USE FOR: greenfield deployment or Azure-only refactor (apex-azure-prepare).",
       "path": "plugins/apex/skills/apex-azure-cloud-migrate/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-cloud-migrate/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-cloud-migrate/SKILL.md"
       }
     },
     {
@@ -238,17 +258,17 @@
       "description": "**ANALYSIS SKILL** — Azure compliance and security auditing: best practices, Key Vault expiration monitoring, resource validation. WHEN: \"compliance scan\", \"security audit\", \"Key Vault expiration check\", \"expired certificates\", \"orphaned resources\". DO NOT USE FOR: cost analysis (apex-azure-cost-optimization), governance discovery (apex-azure-governance-discovery).",
       "path": "plugins/apex/skills/apex-azure-compliance/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-compliance/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-compliance/SKILL.md"
       }
     },
     {
       "id": "skill:apex-azure-compute",
       "category": "skill",
       "label": "apex-azure-compute",
-      "description": "**ANALYSIS SKILL** — Recommend Azure VM sizes and VMSS for workload, performance, and budget. Uses public docs and the Azure Retail Prices API. WHEN: \"recommend VM size\", \"choose Azure VM\", \"GPU VM\", \"compare VM sizes\", \"VMSS vs VM\", \"autoscale VMs\". DO NOT USE FOR: provisioning VMs (apex-azure-prepare), VM pricing for budgets (Azure MCP pricing).",
+      "description": "**ANALYSIS SKILL** — Recommend Azure VM sizes, VMSS, Capacity Reservations, and Essential Machine Management (EMM) for workload, performance, and budget. Uses public docs and the Azure Retail Prices API. WHEN: \"recommend VM size\", \"choose Azure VM\", \"GPU VM\", \"compare VM sizes\", \"VMSS vs VM\", \"autoscale VMs\", \"capacity reservation\", \"essential machine management\". DO NOT USE FOR: provisioning VMs (apex-azure-prepare), VM pricing for budgets (Azure MCP pricing).",
       "path": "plugins/apex/skills/apex-azure-compute/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-compute/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-compute/SKILL.md"
       }
     },
     {
@@ -258,7 +278,7 @@
       "description": "**ANALYSIS SKILL** — Query, forecast and optimize Azure costs via cost + utilization analysis. WHEN: \"optimize Azure costs\", \"find cost savings\", \"what did we spend\", \"cost forecast\", \"rightsize VMs\", \"find orphaned resources\", \"optimize Redis costs\". DO NOT USE FOR: deploying (apex-azure-deploy), general diagnostics (apex-azure-diagnostics), security issues (apex-azure-compliance).",
       "path": "plugins/apex/skills/apex-azure-cost-optimization/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-cost-optimization/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-cost-optimization/SKILL.md"
       }
     },
     {
@@ -268,7 +288,7 @@
       "description": "**UTILITY SKILL** — Applies canonical Azure defaults through an IaC workflow covering governance precedence, CAF naming, AVM-first composition, unique suffixes, cost monitoring, VNet planning, and lifecycle checks. WHEN: \"Azure naming convention\", \"CAF naming\", \"resource tags\", \"AVM module\", \"security baseline\", \"region default\". DO NOT USE FOR: artifact templates or pricing lookups.",
       "path": "plugins/apex/skills/apex-azure-defaults/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-defaults/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-defaults/SKILL.md"
       }
     },
     {
@@ -278,7 +298,7 @@
       "description": "**WORKFLOW SKILL** — Execute Azure deployments (azd up, azd deploy, terraform apply) for already-prepared apps with built-in error recovery. WHEN: 'run azd up', 'run azd deploy', 'push to production', 'go live', 'bicep deploy', 'terraform apply', 'publish to Azure'. DO NOT USE FOR: creating new apps (apex-azure-prepare), pre-deploy checks (apex-azure-validate).",
       "path": "plugins/apex/skills/apex-azure-deploy/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-deploy/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-deploy/SKILL.md"
       }
     },
     {
@@ -288,7 +308,7 @@
       "description": "**WORKFLOW SKILL** — Debug Azure production issues: Container Apps, Functions, App Service, AKS, VMs and messaging with KQL log analysis. WHEN: 'troubleshoot container apps', 'troubleshoot AKS', 'pod crashloop', 'app service high CPU', 'service bus errors'. DO NOT USE FOR: pre-deploy validation (apex-azure-validate), cost (apex-azure-cost-optimization), AKS design (apex-azure-kubernetes).",
       "path": "plugins/apex/skills/apex-azure-diagnostics/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-diagnostics/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-diagnostics/SKILL.md"
       }
     },
     {
@@ -298,17 +318,17 @@
       "description": "**ANALYSIS SKILL** — Azure Policy discovery: effective assignments (incl. MG-inherited), definitions/exemptions, effect classification, emits governance-constraints JSON. WHEN: 'Azure policy discovery', 'effective policy assignments', 'governance constraints', 'Governance Phase 1', 'refresh governance JSON'. DO NOT USE FOR: artifact writing, architecture mapping.",
       "path": "plugins/apex/skills/apex-azure-governance-discovery/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-governance-discovery/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-governance-discovery/SKILL.md"
       }
     },
     {
       "id": "skill:apex-azure-kubernetes",
       "category": "skill",
       "label": "apex-azure-kubernetes",
-      "description": "**ANALYSIS SKILL** — Day-0 AKS design advice: Automatic vs Standard, networking, identity, observability, upgrades, node pools, autoscaling and Spot. WHEN: \"design AKS\", \"AKS Automatic or Standard\", \"AKS networking\", \"AKS node pools\", \"rightsize AKS pods\", \"AKS spot nodes\". DO NOT USE FOR: AKS troubleshooting (apex-azure-diagnostics), provisioning or IaC (IaC Planner, 06b/06t).",
+      "description": "**ANALYSIS SKILL** — Day-0 AKS design & readiness advice: Automatic vs Standard, NAP readiness, networking, identity, observability, upgrades, node pools, autoscaling and Spot. WHEN: \"design AKS\", \"AKS Automatic or Standard\", \"AKS Automatic readiness\", \"AKS NAP readiness\", \"AKS networking\", \"AKS node pools\", \"rightsize AKS pods\", \"AKS spot nodes\". DO NOT USE FOR: AKS troubleshooting (apex-azure-diagnostics), provisioning or IaC (apex:iac-planner, apex:codegen).",
       "path": "plugins/apex/skills/apex-azure-kubernetes/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-kubernetes/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-kubernetes/SKILL.md"
       }
     },
     {
@@ -318,7 +338,7 @@
       "description": "**ANALYSIS SKILL** — Query and analyze data in Azure Data Explorer (Kusto/ADX) using KQL. WHEN: \"KQL queries\", \"Kusto database queries\", \"Azure Data Explorer\", \"ADX clusters\", \"time series data\", \"IoT telemetry\", \"anomaly detection\". DO NOT USE FOR: App Insights / Log Analytics troubleshooting (apex-azure-diagnostics), cost analysis (apex-azure-cost-optimization).",
       "path": "plugins/apex/skills/apex-azure-kusto/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-kusto/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-kusto/SKILL.md"
       }
     },
     {
@@ -328,7 +348,7 @@
       "description": "**WORKFLOW SKILL** — Prepare Azure apps for deployment (Bicep/Terraform, azure.yaml, Dockerfiles). WHEN: \"create app\", \"build web app\", \"create API\", \"deploy to Azure\", \"generate Bicep\", \"generate Terraform\", \"function app\", \"managed identity\". DO NOT USE FOR: cross-cloud migration (apex-azure-cloud-migrate), executing deploys (apex-azure-deploy), preflight (apex-azure-validate).",
       "path": "plugins/apex/skills/apex-azure-prepare/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-prepare/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-prepare/SKILL.md"
       }
     },
     {
@@ -338,7 +358,7 @@
       "description": "**UTILITY SKILL** — Check Azure quota headroom and SKU availability (region, zones, restrictions) for deployment planning; neither proves allocation capacity. WHEN: \"check quotas\", \"service limits\", \"request quota increase\", \"quota exceeded\", \"SKU availability\", \"SKU restrictions\", \"vCPU limit\". DO NOT USE FOR: deployment execution (apex-azure-deploy), cost analysis (apex-azure-cost-optimization).",
       "path": "plugins/apex/skills/apex-azure-quotas/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-quotas/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-quotas/SKILL.md"
       }
     },
     {
@@ -348,17 +368,17 @@
       "description": "**ANALYSIS SKILL** — Find the right Azure RBAC role for an identity with least-privilege access; generate CLI, Bicep, and Terraform code to assign it. WHEN: \"what role should I assign\", \"least privilege role\", \"RBAC role for\", \"role for managed identity\", \"custom role definition\", \"assign role to identity\". DO NOT USE FOR: deploying (apex-azure-deploy), security audits (apex-azure-compliance).",
       "path": "plugins/apex/skills/apex-azure-rbac/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-rbac/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-rbac/SKILL.md"
       }
     },
     {
       "id": "skill:apex-azure-reliability",
       "category": "skill",
       "label": "apex-azure-reliability",
-      "description": "**ANALYSIS SKILL** — Read-only reliability assessment for App Service and Azure Functions: zone redundancy, ZRS storage, health probes and multi-region failover. WHEN: \"assess reliability\", \"zone redundant\", \"multi-region failover\", \"single points of failure\", \"disaster recovery readiness\". DO NOT USE FOR: fixes or deploys (06b/06t), troubleshooting (apex-azure-diagnostics).",
+      "description": "**ANALYSIS SKILL** — Read-only reliability assessment for App Service and Azure Functions: zone redundancy, ZRS storage, health probes and multi-region failover. WHEN: \"assess reliability\", \"zone redundant\", \"multi-region failover\", \"single points of failure\", \"disaster recovery readiness\". DO NOT USE FOR: fixes or deploys (apex:codegen), troubleshooting (apex-azure-diagnostics).",
       "path": "plugins/apex/skills/apex-azure-reliability/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-reliability/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-reliability/SKILL.md"
       }
     },
     {
@@ -368,7 +388,7 @@
       "description": "**ANALYSIS SKILL** — List, find, and visualize Azure resources via Resource Graph or Mermaid. WHEN: 'list resources', 'list VMs', 'find orphaned resources', 'resource inventory', 'cross-subscription query', 'visualize Azure resources'. DO NOT USE FOR: deploys (apex-azure-deploy), cost (apex-azure-cost-optimization), security (apex-azure-compliance), troubleshooting (apex-azure-diagnostics).",
       "path": "plugins/apex/skills/apex-azure-resources/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-resources/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-resources/SKILL.md"
       }
     },
     {
@@ -378,7 +398,7 @@
       "description": "**UTILITY SKILL** — Azure Storage: Blob, File Shares, Queue, Table and Data Lake, including access tiers and lifecycle management. WHEN: \"blob storage\", \"file shares\", \"queue storage\", \"table storage\", \"data lake\", \"which storage tier\", \"hot vs cool vs archive\", \"lifecycle management\". DO NOT USE FOR: SQL databases, Cosmos DB (use apex-azure-prepare), Event Hubs / Service Bus messaging.",
       "path": "plugins/apex/skills/apex-azure-storage/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-storage/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-storage/SKILL.md"
       }
     },
     {
@@ -388,7 +408,7 @@
       "description": "**ANALYSIS SKILL** — Assess in-Azure upgrades of existing workloads: Functions Consumption to Flex Consumption, and Azure Cache for Redis to Azure Managed Redis. WHEN: \"upgrade Consumption to Flex\", \"Flex Consumption readiness\", \"Linux Consumption retirement\", \"migrate Redis to AMR\", \"Redis retirement\". DO NOT USE FOR: cross-cloud migration (apex-azure-cloud-migrate), deploying (07b/07t).",
       "path": "plugins/apex/skills/apex-azure-upgrade/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-upgrade/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-upgrade/SKILL.md"
       }
     },
     {
@@ -398,7 +418,27 @@
       "description": "**WORKFLOW SKILL** — Pre-deployment validation for Azure: config, infrastructure (Bicep/Terraform), permissions, prerequisites. WHEN: 'validate my app', 'check deployment readiness', 'run preflight checks', 'validate azure.yaml', 'validate Bicep', 'validate Azure Functions'. DO NOT USE FOR: post-deploy troubleshooting (apex-azure-diagnostics), executing deploys (apex-azure-deploy).",
       "path": "plugins/apex/skills/apex-azure-validate/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-azure-validate/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-azure-validate/SKILL.md"
+      }
+    },
+    {
+      "id": "skill:apex-discover-skills",
+      "category": "skill",
+      "label": "apex-discover-skills",
+      "description": "**UTILITY SKILL** — Discovers the right bundled APEX skill or workflow for an Azure task, and recommends per-skill upstream additions from microsoft/azure-skills when a task falls outside APEX scope. WHEN: \"which APEX skill should I use\", \"discover APEX skills\", \"find Azure skill for\", or before starting an Azure/Microsoft-cloud task not covered by a currently loaded skill or tool. DO NOT USE FOR: executing deployments (apex-azure-deploy) or running architecture steps (/apex-start).",
+      "path": "plugins/apex/skills/apex-discover-skills/SKILL.md",
+      "links": {
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-discover-skills/SKILL.md"
+      }
+    },
+    {
+      "id": "skill:apex-entra-agent-id",
+      "category": "skill",
+      "label": "apex-entra-agent-id",
+      "description": "**WORKFLOW SKILL** — Provision Microsoft Entra Agent Identity Blueprints, BlueprintPrincipals, and per-instance Agent Identities via Microsoft Graph, and configure OAuth 2.0 token exchange (fmi_path, OBO, cross-tenant) including the Microsoft Entra SDK for AgentID sidecar. WHEN: \"Agent Identity Blueprint\", \"BlueprintPrincipal\", \"agent OAuth\", \"fmi_path token exchange\", \"agent OBO\", \"Workload Identity Federation for agents\", \"Microsoft.Identity.Web.AgentIdentities\". DO NOT USE FOR: standard Entra app registration (apex-entra-app-registration), Foundry agent authoring (microsoft-foundry).",
+      "path": "plugins/apex/skills/apex-entra-agent-id/SKILL.md",
+      "links": {
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-entra-agent-id/SKILL.md"
       }
     },
     {
@@ -408,7 +448,7 @@
       "description": "**WORKFLOW SKILL** — Guides Microsoft Entra ID app registration, OAuth 2.0 authentication, and MSAL integration. WHEN: \"create app registration\", \"register Azure AD app\", \"configure OAuth\", \"add API permissions\", \"generate service principal\", \"MSAL example\", \"Entra ID setup\". DO NOT USE FOR: Azure RBAC (apex-azure-rbac), Key Vault or resource security audits (apex-azure-compliance).",
       "path": "plugins/apex/skills/apex-entra-app-registration/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-entra-app-registration/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-entra-app-registration/SKILL.md"
       }
     },
     {
@@ -418,7 +458,7 @@
       "description": "**WORKFLOW SKILL** — Scoped Git/GitHub operations: branches, commits, push, issues, PRs, Actions, releases. WHEN: \"commit\", \"push\", \"open PR\", \"create branch\", \"create issue\", \"cut release\", \"GitHub operation\". Uses git/gh CLI first; discover MCP only for unavailable CLI capabilities. DO NOT USE FOR: Azure deployment or architecture. Loading never authorizes writes.",
       "path": "plugins/apex/skills/apex-github-operations/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-github-operations/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-github-operations/SKILL.md"
       }
     },
     {
@@ -428,7 +468,7 @@
       "description": "Run apex_health on the current workspace and report verified APEX plugin, Node, Python/FTS5, apex-mcp, and apex-azure-mcp status.",
       "path": "plugins/apex/skills/apex-health/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-health/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-health/SKILL.md"
       }
     },
     {
@@ -438,7 +478,7 @@
       "description": "**UTILITY SKILL** — Shared Bicep/Terraform workflow contracts: planning, codegen cadence, handoffs, deployment strategies and bounded recovery. WHEN: \"shared IaC workflow\", \"phased deployment\", \"circuit breaker\", \"deploy strategy\", \"deploy issue\", \"shared IaC pattern\". DO NOT USE FOR: language-specific modules (apex-azure-bicep-patterns, apex-terraform-patterns) or preflight (apex-azure-validate).",
       "path": "plugins/apex/skills/apex-iac-common/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-iac-common/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-iac-common/SKILL.md"
       }
     },
     {
@@ -448,7 +488,7 @@
       "description": "**UTILITY SKILL** — Mermaid diagrams for inline markdown: flowcharts, sequence, Gantt, class, state, ER. WHEN: \"mermaid flowchart\", \"sequence diagram\", \"Gantt chart\", \"state diagram\", \"ER diagram\", \"inline markdown diagram\". DO NOT USE FOR: rendered architecture diagrams or WAF/cost charts (apex-python-diagrams).",
       "path": "plugins/apex/skills/apex-mermaid/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-mermaid/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-mermaid/SKILL.md"
       }
     },
     {
@@ -458,7 +498,17 @@
       "description": "**ANALYSIS SKILL** — Query official Microsoft documentation to understand concepts, find tutorials, and learn how services work. WHEN: \"Microsoft Learn\", \"Azure docs\", \"quickstart guide\", \"limits and quotas\", \"WAF reference\", \"architecture pattern docs\". DO NOT USE FOR: Azure pricing; route pricing through the cost-estimate subagent.",
       "path": "plugins/apex/skills/apex-microsoft-docs/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-microsoft-docs/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-microsoft-docs/SKILL.md"
+      }
+    },
+    {
+      "id": "skill:apex-microsoft-foundry",
+      "category": "skill",
+      "label": "apex-microsoft-foundry",
+      "description": "**UTILITY SKILL** — Fallback pointer ONLY when \"microsoft-foundry\" is NOT already listed in <available_skills>. DO NOT invoke when \"microsoft-foundry\" is available — invoke \"microsoft-foundry\" directly for Foundry agents, models, batch evals, prompt optimization, and fine-tuning. Routes Foundry enterprise Azure infrastructure (landing zone, private endpoints, APIM AI Gateway, Entra Agent ID, RBAC, cost, WAF) to APEX.",
+      "path": "plugins/apex/skills/apex-microsoft-foundry/SKILL.md",
+      "links": {
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-microsoft-foundry/SKILL.md"
       }
     },
     {
@@ -468,7 +518,7 @@
       "description": "Interactive repository onboarding for APEX adopters — configures least-privilege Entra ID OIDC + MG Azure Policy baseline workflow, Git hooks, repo defaults, advisory Copilot hooks, and PR IaC validation.",
       "path": "plugins/apex/skills/apex-onboard/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-onboard/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-onboard/SKILL.md"
       }
     },
     {
@@ -478,7 +528,7 @@
       "description": "**UTILITY SKILL** — Python diagram generation for Azure architectures, WAF/cost/compliance charts, ERDs, swimlanes, timelines, and wireframes. WHEN: 'architecture diagram', 'WAF bar chart', 'cost chart', 'ERD', 'swimlane', 'timeline', 'wireframe'. DO NOT USE FOR: inline Mermaid diagrams (apex-mermaid).",
       "path": "plugins/apex/skills/apex-python-diagrams/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-python-diagrams/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-python-diagrams/SKILL.md"
       }
     },
     {
@@ -488,7 +538,7 @@
       "description": "Resume an existing APEX project from its latest verified checkpoint via apex_session(handoff), recovering current project evidence, blocked prerequisites, and approval gates.",
       "path": "plugins/apex/skills/apex-resume/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-resume/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-resume/SKILL.md"
       }
     },
     {
@@ -498,7 +548,7 @@
       "description": "**WORKFLOW SKILL** — Build Azure RFI/RFP/BAFO responses, ROM BoQs, and bid packs. WHEN: \"answer RFI\", \"answer RFP\", \"BAFO response\", \"compliance matrix\", \"ROM BoQ\", \"partner bid advisory\", \"audit bid workbook\". DO NOT USE FOR: IaC code generation or deployment (IaC Planner, 06b/06t, apex-azure-deploy) or live tenant WAF assessments (APEX assessment mode).",
       "path": "plugins/apex/skills/apex-rfi-rfp/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-rfi-rfp/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-rfi-rfp/SKILL.md"
       }
     },
     {
@@ -508,7 +558,7 @@
       "description": "Start a new APEX Azure platform engineering project via the APEX orchestrator, loading repository defaults, checking existing sessions, and dispatching Step 1 (Requirements).",
       "path": "plugins/apex/skills/apex-start/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-start/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-start/SKILL.md"
       }
     },
     {
@@ -518,7 +568,7 @@
       "description": "**UTILITY SKILL** — Reusable Azure Terraform patterns, module testing (.tftest.hcl), and brownfield resource import: hub-spoke, private endpoints, diagnostics, AVM-TF modules, mock providers, and import/moved blocks. WHEN: \"hub-spoke Terraform\", \"private endpoint module\", \"AVM-TF composition\", \"diagnostic settings\", \"plan interpretation\", \"terraform test\", \".tftest.hcl\", \"mock provider\", \"terraform import\", \"import existing Azure resources\". DO NOT USE FOR: Bicep code (apex-azure-bicep-patterns), ADRs (apex-azure-adr), diagrams (apex-python-diagrams).",
       "path": "plugins/apex/skills/apex-terraform-patterns/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-terraform-patterns/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-terraform-patterns/SKILL.md"
       }
     },
     {
@@ -528,7 +578,7 @@
       "description": "Run a standalone Azure Well-Architected Framework (WAF) assessment on an existing workload from live read-only Azure state, local IaC/diagrams, or both, producing a five-pillar WAF report, architecture diagram, Cost Management report with visual charts, and prioritized Excel/Markdown action register. Portable plugin successor to legacy /waf-assess-existing.",
       "path": "plugins/apex/skills/apex-waf-assess/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-waf-assess/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-waf-assess/SKILL.md"
       }
     },
     {
@@ -538,7 +588,7 @@
       "description": "**UTILITY SKILL** — Machine-readable workflow DAG for the multi-step agent pipeline. Defines node types, edge conditions, gates, and fan-out patterns. WHEN: \"orchestrator step routing\", \"resume from graph\", \"workflow validation\", \"workflow DAG\", \"workflow gate\", \"fan-out pattern\". DO NOT USE FOR: Azure infrastructure, code generation, troubleshooting.",
       "path": "plugins/apex/skills/apex-workflow-engine/SKILL.md",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/skills/apex-workflow-engine/SKILL.md"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/skills/apex-workflow-engine/SKILL.md"
       }
     },
     {
@@ -548,7 +598,7 @@
       "description": "Local stdio MCP server providing 8 deterministic workflow, pricing, governance, IaC, review, and session tools.",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -558,7 +608,7 @@
       "description": "Pinned @azure/mcp@3.0.0 launched in --mode namespace --read-only across 44 Azure namespaces.",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -568,7 +618,7 @@
       "description": "Project state, gate transitions, and FTS5 recall",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -578,7 +628,7 @@
       "description": "Review preflight, findings recording, and validation",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -588,7 +638,7 @@
       "description": "Requirements question and artifact validation",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -598,7 +648,7 @@
       "description": "Deterministic 2-call Azure Retail Prices API engine",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -608,7 +658,7 @@
       "description": "IaC contract validation, lint, and preview summaries",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -618,7 +668,7 @@
       "description": "Offline AVM registry, deprecation, and workflow metadata",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -628,7 +678,7 @@
       "description": "Policy discovery, baseline parsing, and rendering",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -638,7 +688,7 @@
       "description": "Plugin runtime, Python FTS5, and MCP server diagnostics",
       "path": "plugins/apex/mcp.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/mcp.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/mcp.json"
       }
     },
     {
@@ -648,7 +698,7 @@
       "description": "Advisory preToolUse command hook that blocks mutating az, azd, and terraform commands in APEX workspaces unless Step 6 is in_progress.",
       "path": "plugins/apex/com.github.copilot/hooks/hooks.json",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/plugins/apex/com.github.copilot/hooks/hooks.json"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/plugins/apex/com.github.copilot/hooks/hooks.json"
       }
     },
     {
@@ -658,7 +708,7 @@
       "description": "Composite GitHub Action that exports a compressed management-group Azure Policy baseline for offline governance checks.",
       "path": "actions/governance-baseline/action.yml",
       "links": {
-        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.4.4/actions/governance-baseline/action.yml"
+        "source": "https://github.com/jonathan-vella/apex-plugins/blob/v1.5.1/actions/governance-baseline/action.yml"
       }
     }
   ],

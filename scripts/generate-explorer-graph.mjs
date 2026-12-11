@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pin = JSON.parse(readFileSync(join(root, "apex-source.json"), "utf8"));
 const repo = pin.repository || "jonathan-vella/apex-plugins";
-const tag = pin.tag || "v1.4.4";
+const tag = pin.tag || "v1.5.1";
 
 async function fetchJson(endpoint) {
   const url = `https://api.github.com/${endpoint}`;
