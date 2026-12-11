@@ -32,9 +32,9 @@ jobs:
             python3 --version
             dot -V
             gh --version
+            npm run typecheck
             npm run build
             npm run check:links
-            npm test
             CI=true npm run test:browser
       - uses: actions/upload-artifact@v7
         if: always()

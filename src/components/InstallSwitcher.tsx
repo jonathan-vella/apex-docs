@@ -124,7 +124,12 @@ export function InstallSwitcher() {
         className="space-y-3 p-4"
       >
         <p className="text-xs text-fd-muted-foreground">{current.summary}</p>
-        <div className="flex items-start gap-2.5 overflow-x-auto rounded-lg border border-fd-border bg-fd-background p-3.5 font-mono text-xs leading-6 text-fd-foreground">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Install commands"
+          className="flex items-start gap-2.5 overflow-x-auto rounded-lg border border-fd-border bg-fd-background p-3.5 font-mono text-xs leading-6 text-fd-foreground focus:outline-none focus:ring-2 focus:ring-fd-primary"
+        >
           <Terminal
             className="mt-1 h-4 w-4 shrink-0 text-fd-primary"
             aria-hidden="true"
