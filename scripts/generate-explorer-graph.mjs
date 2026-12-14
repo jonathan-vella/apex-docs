@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pin = JSON.parse(readFileSync(join(root, "apex-source.json"), "utf8"));
 const repo = pin.repository || "jonathan-vella/apex-plugins";
-const tag = pin.tag || "v1.5.1";
+const tag = pin.tag || "v1.5.2";
 
 async function fetchJson(endpoint) {
   const url = `https://api.github.com/${endpoint}`;
@@ -129,6 +129,8 @@ for (const filePath of skillPaths) {
       "apex-rfi-rfp",
       "apex-health",
       "apex-onboard",
+      "apex-github-operations",
+      "apex-adapt-archetype",
       "apex-workflow-engine",
     ].includes(slug)
   ) {
@@ -239,12 +241,20 @@ const categories = categoryDefs.map((cat) => ({
   count: nodes.filter((n) => n.category === cat.id).length,
 }));
 
+const commitData = await fetchJson(`repos/${repo}/commits/${tag}`);
+const sourceCommit = commitData.sha || pin.commit || "";
+const generatedAt =
+  commitData?.commit?.committer?.date ||
+  commitData?.commit?.author?.date ||
+  "";
+
 const graph = {
   schemaVersion: "2.0.0",
   sourceRepository: repo,
   sourceTag: tag,
+  sourceCommit,
   pluginVersion: pluginManifest.version || tag.replace(/^v/, ""),
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   categories,
   nodeCount: nodes.length,
   edgeCount: edges.length,

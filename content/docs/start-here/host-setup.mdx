@@ -7,21 +7,90 @@ APEX runs on one shared plugin installation per host OS. Install the runtime pre
 
 ## Runtime prerequisites
 
-| Tool | Required version | Purpose |
-| --- | --- | --- |
-| GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
-| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
-| Python | `>=3.15` with SQLite FTS5 | Recall index and diagram generation |
-| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery, previews, and Step 6 deploy |
-| Bicep CLI | `>=0.21.0` | Bicep build, lint, and ARM preflight (when using Bicep) |
-| Terraform | `>=1.11.0` | `terraform fmt`, `validate`, and `plan` (when using Terraform) |
-| Azure Developer CLI (`azd`) | Optional | Used for `azd provision` deployments in Step 6 |
+Minimum versions are tracked in `scripts/prereqs.json` in `jonathan-vella/apex-plugins` and validated on every release build:
+
+| Tool | Required version | Purpose | Verification |
+| --- | --- | --- | --- |
+| GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions | `copilot --version` |
+| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` | `node --version` |
+| Python | `>=3.15.0` with SQLite FTS5 | `apex-recall` index, governance discovery, diagrams, and pursuit auditors | `python --version` |
+| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery (Step 3.5), previews, and Step 6 deploy | `az version` |
+| Bicep CLI | `>=0.21.0` | Bicep build, lint, and ARM preflight (when using Bicep) | `bicep --version` |
+| Terraform | `>=1.11.0` | `terraform fmt`, `validate`, and `plan` (when using Terraform) | `terraform version` |
+| Azure Developer CLI (`azd`) | Optional | Used for `azd provision` / `azd up` deployments in Step 6 | `azd version` |
+
+Verify Python SQLite FTS5 support directly:
+
+```bash
+python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE p USING fts5(x)'); print('FTS5_OK')"
+```
+
+## Automated setup scripts
+
+`jonathan-vella/apex-plugins` ships maintained setup scripts under `scripts/` to verify or install prerequisites and install, update, or uninstall `apex@apex-plugins`. Download and inspect each script before running it.
+
+### Windows (PowerShell + `winget`)
+
+```powershell
+irm https://raw.githubusercontent.com/jonathan-vella/apex-plugins/main/scripts/setup-windows.ps1 -OutFile setup-windows.ps1
+
+# Core prerequisites (Node 26 LTS, Python 3.15 + FTS5, Copilot CLI) + install APEX
+.\setup-windows.ps1
+
+# Also install Azure CLI, Bicep, Terraform, and azd
+.\setup-windows.ps1 -WithAzureTools
+
+# Read-only check, update, or uninstall
+.\setup-windows.ps1 -VerifyOnly
+.\setup-windows.ps1 -Update
+.\setup-windows.ps1 -Uninstall
+```
+
+### macOS (Homebrew)
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/jonathan-vella/apex-plugins/main/scripts/setup-macos.sh
+chmod +x setup-macos.sh
+
+# Core prerequisites + install APEX
+./setup-macos.sh
+
+# Also install Azure CLI, Bicep, Terraform, and azd
+./setup-macos.sh --with-azure-tools
+
+# Read-only check, update, or uninstall
+./setup-macos.sh --verify-only
+./setup-macos.sh --update
+./setup-macos.sh --uninstall
+```
+
+### Linux and WSL2
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/jonathan-vella/apex-plugins/main/scripts/setup-linux.sh
+chmod +x setup-linux.sh
+
+# Core prerequisites + install APEX
+./setup-linux.sh
+
+# Also install Azure CLI, Bicep, Terraform, and azd
+./setup-linux.sh --with-azure-tools
+
+# Read-only check, update, or uninstall
+./setup-linux.sh --verify-only
+./setup-linux.sh --update
+./setup-linux.sh --uninstall
+```
+
+On Linux (including Azure Linux WSL), runtimes newer than distribution packages are installed under `~/.local` instead of replacing system packages.
 
 ## Supported hosts
 
 ### GitHub Copilot CLI
 
-Run `copilot` in your repository root after installing `apex@apex-plugins`. Select the `APEX` agent or invoke skills such as `/apex-health`, `/apex-onboard`, and `/apex-waf-assess`.
+Run `copilot` in your repository root after installing `apex@apex-plugins`. Select the `APEX` agent or invoke slash commands such as `/apex-health`, `/apex-onboard`, `/apex-start`, and `/apex-waf-assess`.
+
+Copilot CLI `--sandbox` works with `apex-mcp` stdio transport and workspace reads/writes. Keep sandboxing enabled by default; only live Azure deployment commands (`azd` or `terraform apply` in Step 6) require host network and Azure credential access after human preview approval.
 
 ### Visual Studio Code
 
@@ -35,11 +104,10 @@ Open your repository in Copilot App after running the Copilot CLI install comman
 
 ### Windows and WSL2
 
-Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and Azure CLI token caches. Pick one host per workspace and run both Copilot and Azure CLI inside that same host.
+Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and `az login` / `gh auth` token caches. Pick one host per workspace and do not mix native Windows and WSL2 runs on the same checkout.
 
-- On Windows, install prerequisites with `winget` or the plugin setup script (`-WithAzureTools` adds Azure CLI, Bicep, Terraform, and `azd`).
-- On WSL2 and Linux, install prerequisites with `apt` or `dnf` (`--with-azure-tools` adds the Azure and IaC CLIs).
+When updating or uninstalling `apex@apex-plugins` on Windows, close all VS Code and GitHub Copilot App windows first so the Local Agent Host does not hold open file locks inside `~/.copilot/installed-plugins/`. After reopening VS Code, run **Developer: Restart Local Agent Host** from the Command Palette if updated agents or MCP tools do not appear immediately.
 
 ### macOS
 
-Install prerequisites with Homebrew. Confirm that `python3 -c "import sqlite3; print(sqlite3.sqlite_version)"` succeeds with FTS5 enabled before running `/apex-health`.
+Install prerequisites with Homebrew or `./setup-macos.sh`. Confirm that Python 3.15+ with SQLite FTS5 is first on your GUI and shell `PATH` before running `/apex-health`.

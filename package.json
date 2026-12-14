@@ -7,6 +7,7 @@
     "dev": "next dev",
     "start": "next dev",
     "explorer:generate": "node scripts/generate-explorer-graph.mjs",
+    "source:sync": "node scripts/sync-apex-source.mjs",
     "build": "next build && node scripts/emit-redirects.mjs",
     "preview": "npx serve out -l 4321",
     "check:links": "node check-links.mjs",

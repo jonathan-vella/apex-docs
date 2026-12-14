@@ -3,18 +3,21 @@ title: Security and pretool-guard.mjs
 description: How APEX blocks unapproved cloud mutations with pretool-guard.mjs, read-only MCP, and explicit Step 6 gates.
 ---
 
-APEX enforces defense in depth so planning and code generation agents cannot deploy or mutate Azure infrastructure by accident.
+APEX layers read-only discovery, an advisory shell guardrail, and explicit Step 6 gates so planning and code generation agents do not deploy or mutate Azure infrastructure by accident.
 
 ## Layered controls
 
-1. **Read-only Azure MCP:** `apex-azure-mcp` runs `@azure/mcp@3.0.0` with `--mode namespace --read-only`. Discovery agents have no write tools through MCP.
-2. **Advisory `preToolUse` guard hook:** `plugins/apex/com.github.copilot/hooks/hooks.json` registers a `preToolUse` command hook invoking `${PLUGIN_ROOT}/server/scripts/pretool-guard.mjs` across Windows, macOS, and Linux.
-3. **Three-part Step 6 gate:** Deployment requires an approved `05-iac-handoff.json`, a summarized `az deployment what-if` or `terraform plan` preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval.
+1. **Read-only Azure MCP.** `apex-azure-mcp` runs `@azure/mcp@3.0.0` with `--mode namespace --read-only`. Discovery agents have no write tools through MCP.
+2. **Advisory `preToolUse` guard hook.** `plugins/apex/com.github.copilot/hooks/hooks.json` registers a `preToolUse` command hook invoking `${PLUGIN_ROOT}/server/scripts/pretool-guard.mjs` across bash, PowerShell, Windows, macOS, and Linux.
+3. **Three-part Step 6 gate.** Deployment requires an approved `05-iac-handoff.json`, a summarized `az deployment what-if` or `terraform plan` preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval in the session.
 
 ## How `pretool-guard.mjs` works
 
-When a shell tool call runs inside an APEX workspace, `pretool-guard.mjs` inspects the command and `agent-output/<project>/_meta/00-session-state.json`:
+When a shell tool call runs inside a workspace containing `agent-output/`, `pretool-guard.mjs` inspects the command string from stdin JSON and reads `agent-output/<project>/_meta/00-session-state.json`:
 
-- **Blocks mutating commands** (`az deployment ... create`, `azd provision`, `azd up`, `terraform apply`, `terraform destroy`) whenever Step 6 is not `in_progress`.
-- **Allows read-only and preview commands** (`az deployment ... what-if`, `terraform plan`, `terraform validate`, `bicep build`) during earlier stages.
-- **Stays out of non-APEX workspaces** so repositories without APEX session state are unaffected.
+- **Matched mutating commands.** Blocks `az deployment {sub,group,mg,tenant} create`, `az group create/delete`, `az resource delete`, `az policy {assignment,definition,set-definition,exemption} create/delete`, `azd up/provision/down/deploy`, and `terraform apply/destroy` whenever Step 6 (`steps["6"].status`) is not `in_progress`.
+- **Multi-project disambiguation.** When multiple APEX projects exist in `agent-output/`, the guard blocks mutating commands unless the command targets a specific project path (`infra/bicep/<project>`, `infra/terraform/<project>`, or `agent-output/<project>`) whose Step 6 is `in_progress`.
+- **Read-only and preview commands pass.** Commands such as `what-if`, `terraform plan`, `terraform validate`, `bicep build`, `show`, and `list` are always allowed.
+- **Advisory and local only.** `pretool-guard.mjs` checks Step 6 session status only (human approval is enforced by the Step 6 workflow gate). It makes zero network calls, never reads chat transcripts or environment secrets, and exits `0` immediately in non-APEX workspaces.
+
+For team repositories that require fixed plugin revisions, see [Enterprise immutable SHA pinning](/docs/architecture/plugin-architecture/#enterprise-immutable-sha-pinning).

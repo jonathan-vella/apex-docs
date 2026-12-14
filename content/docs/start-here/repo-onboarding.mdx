@@ -1,27 +1,69 @@
 ---
 title: Repo onboarding
-description: Add optional governance baselines, git hooks, repo hygiene, and CI IaC validation with /apex-onboard and actions/governance-baseline.
+description: Add optional repo defaults, git hooks, repo Copilot hooks, PR IaC validation, and governance baselines with /apex-onboard and actions/governance-baseline.
 ---
 
-APEX works in any existing repository without scaffolding. When a team wants repeatable governance baselines or CI checks, run `/apex-onboard`.
+APEX works in any existing repository without scaffolding. When a team wants shared defaults, pre-commit checks, or automated Azure Policy baselines, run `/apex-onboard` or invoke the bundled `apex-onboard.mjs` CLI directly.
 
 ## Using `/apex-onboard`
 
-`/apex-onboard` is opt-in, preview-first, and re-runnable. It runs `tools/scripts/apex-onboard.mjs` in dry-run mode first so you review every planned file before applying changes. It can also initialize Git and, with explicit confirmation, create a GitHub repository.
+`/apex-onboard` is opt-in, preview-first, and safe to re-run without overwriting existing `.gitignore` or `lefthook.yml` entries. It runs the bundled `server/scripts/apex-onboard.mjs` script (also shipped as `scripts/apex-onboard.mjs` in `jonathan-vella/apex-plugins`) in `--dry-run` mode first so you review every planned file before writing. If you start from a plain folder, `/apex-onboard` offers to initialize Git (`git init -b main`) and, with explicit confirmation, create a GitHub repository.
 
 Selectable modules:
 
-| Module | What it adds |
-| --- | --- |
-| `governance-baseline` | Workflow calling `actions/governance-baseline` to export compressed Azure Policy assignments |
-| `git-hooks` | Pre-commit validation hooks for IaC and schema checks |
-| `repo-hygiene` | `.gitignore`, `.gitattributes`, and workspace defaults for `agent-output/` |
-| `copilot-hooks` | Repository hook wiring aligned with `pretool-guard.mjs` |
-| `ci-iac-validation` | Pull request checks for Bicep build/lint or Terraform fmt/validate |
+| Module | Files added | Purpose |
+| --- | --- | --- |
+| `repo-hygiene` | Managed `.gitignore` rules + `.apex/defaults.json` | Stores preferred IaC tool, default Azure region, naming prefix, and mandatory tags for `/apex-start` |
+| `git-hooks` | `lefthook.yml` + pre-commit checks | Runs Bicep/Terraform lint and blocks accidental secret or private-state commits before `git push` |
+| `copilot-hooks` | `.github/hooks/apex-repo-hooks.json` | Blocks agent writes to `.env`, keys, or raw private policy snapshots |
+| `ci-iac-validation` | `.github/workflows/apex-iac-validate.yml` | Read-only PR checks for Bicep build / Terraform validate on `infra/` and `agent-output/` (no Azure login required) |
+| `governance-baseline` | `scripts/setup-apex-governance-oidc.{ps1,sh}` + `.github/workflows/apex-governance-baseline.yml` | Refreshes `.github/data/governance-policy-baseline.json.gz` via PR every 3 days for **private repos** |
+
+All scaffolded GitHub Actions are pinned to 40-character commit SHAs.
+
+### One-time activation steps
+
+- **If you enabled `git-hooks`.** Install the hooks locally once:
+  ```bash
+  lefthook install
+  ```
+- **If you enabled `governance-baseline` (private repos only).** Run the generated OIDC bootstrap script once to create an Entra app with OIDC (no client secrets) and a read-only 7-action custom RBAC role at your Management Group, then open the Actions tab, select APEX Governance Policy Baseline, and choose Run workflow:
+  - Windows (PowerShell):
+    ```powershell
+    .\scripts\setup-apex-governance-oidc.ps1 -ManagementGroupId <your-mg-id>
+    ```
+  - macOS / Linux / WSL2 (Bash):
+    ```bash
+    bash scripts/setup-apex-governance-oidc.sh <your-mg-id>
+    ```
+
+## Standalone CLI (`apex-onboard.mjs`)
+
+Platform teams can script onboarding across multiple repositories using the installed plugin's `server/scripts/apex-onboard.mjs`. Always preview with `--dry-run` first.
+
+**Windows (PowerShell):**
+
+```powershell
+$onboard = Get-Item "$HOME\.copilot\installed-plugins\*\apex\server\scripts\apex-onboard.mjs" | Select-Object -First 1 -ExpandProperty FullName
+
+node $onboard --workspace . --modules repo-hygiene,git-hooks,ci-iac-validation --iac bicep --region swedencentral --dry-run
+node $onboard --workspace . --modules repo-hygiene,git-hooks,ci-iac-validation --iac bicep --region swedencentral
+```
+
+**macOS / Linux / WSL2 (Bash):**
+
+```bash
+ONBOARD="$(ls "$HOME"/.copilot/installed-plugins/*/apex/server/scripts/apex-onboard.mjs | head -n 1)"
+
+node "$ONBOARD" --workspace . --modules repo-hygiene,git-hooks,ci-iac-validation --iac bicep --region swedencentral --dry-run
+node "$ONBOARD" --workspace . --modules repo-hygiene,git-hooks,ci-iac-validation --iac bicep --region swedencentral
+```
+
+Add `--init-git` for a plain folder, `--mg-id <your-mg-id>` with `governance-baseline`, or run `node "$ONBOARD" --help` for all flags (`--default-branch`, `--naming-prefix`, `--policy-source`, `--oidc-trust-mode`, `--json`).
 
 ## `actions/governance-baseline` GitHub Action
 
-`actions/governance-baseline/action.yml` is a composite GitHub Action shipped in `jonathan-vella/apex-plugins`. It discovers management-group and subscription Azure Policy assignments, validates the output against `governance-baseline.schema.json`, and writes a compressed JSON baseline so Step 3.5 can reconcile Deny and Modify policies offline.
+`actions/governance-baseline/action.yml` is a composite GitHub Action shipped in `jonathan-vella/apex-plugins`. It verifies live repository visibility (failing closed on public repositories unless `allow-public-repo: 'true'`), collects Management Group and descendant subscription Azure Policy assignments, validates the archive against `governance-baseline.schema.json`, and writes a compressed `.json.gz` baseline so Step 3.5 can reconcile `Deny` and `Modify` policies offline.
 
 ### Inputs
 
@@ -35,10 +77,10 @@ Selectable modules:
 
 ### Outputs
 
-- `coverage-status`: Summary coverage state for the scanned hierarchy
-- `subscriptions-discovered`: Count of subscriptions found under the management group
+- `coverage-status`: Baseline coverage status (`COMPLETE` or `PARTIAL`)
+- `subscriptions-discovered`: Count of descendant subscriptions found under the Management Group
 - `subscriptions-processed`: Count of subscriptions successfully scanned
-- `total-findings`: Total policy assignments captured
-- `total-blockers`: Count of Deny or blocking policy assignments
-- `changed`: Whether the output file changed compared to the previous baseline
+- `total-findings`: Total policy findings captured
+- `total-blockers`: Count of blocking (`Deny`) policy findings
+- `changed`: Whether the baseline policy content changed compared to the previous committed file
 - `output-path`: Path to the generated `.json.gz` baseline

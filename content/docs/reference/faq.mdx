@@ -5,15 +5,27 @@ description: Answers to common questions about installing, running, and governin
 
 ## Do I still need the `apex-accelerator` template repository or dev container?
 
-No. APEX vNext ships as a single GitHub Copilot Agent Plugin (`apex@apex-plugins`). Install it once with Copilot CLI and use it in any existing repository on Windows, WSL2, Linux, or macOS.
+No. APEX vNext ships as a single GitHub Copilot Agent Plugin (`apex@apex-plugins`). Install it once with Copilot CLI and use it in any existing greenfield or brownfield repository on Windows, WSL2, Linux, or macOS.
+
+## Can I use APEX in a brownfield repository without copying any APEX files?
+
+Yes. APEX runs in any repository with zero committed APEX files. All project artifacts go under `agent-output/<project>/`.
 
 ## Why should I install via Copilot CLI even if I use VS Code or Copilot App?
 
 Copilot CLI writes the plugin into `~/.copilot/installed-plugins/`. VS Code and Copilot App read that same directory. Installing a second copy through VS Code can create duplicate agent registrations.
 
+## Does APEX work alongside `microsoft/azure-skills`?
+
+Yes. APEX registers its own `apex-mcp` and `apex-azure-mcp` servers and prefixes all 41 skills with `apex-*`, so both plugins coexist with zero tool-name or server-name collisions.
+
+## Can I use Git worktrees with APEX?
+
+Yes. Each worktree keeps its own canonical `agent-output/<project>/_meta/00-session-state.json` and its own isolated `${PLUGIN_DATA}/recall/<worktree-hash>.db` SQLite FTS5 cache.
+
 ## Can APEX deploy to Azure without my permission?
 
-No. `apex-azure-mcp` runs strictly read-only, `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands until Step 6 is `in_progress`, and Step 6 requires a preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval.
+No. `apex-azure-mcp` runs strictly `--read-only`, the advisory `pretool-guard.mjs` hook blocks mutating `az`, `azd`, and `terraform` commands while Step 6 is not `in_progress`, and Step 6 requires a preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval.
 
 ## Why are 12 specialists hidden?
 
@@ -25,4 +37,4 @@ Live policy responses stay in `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<wo
 
 ## How do I update APEX?
 
-Run `copilot plugin update apex@apex-plugins` in your terminal, then run `/apex-health` to verify the new version and MCP servers.
+Run `copilot plugin update apex@apex-plugins` in your terminal, then run `/apex-health` to verify the new version and MCP servers. On Windows, close all VS Code and GitHub Copilot App windows before updating so open Local Agent Host file handles do not block the update.

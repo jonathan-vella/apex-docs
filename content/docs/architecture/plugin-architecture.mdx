@@ -1,6 +1,6 @@
 ---
 title: Agent Plugins 1.0.0 architecture
-description: Layout of plugins/apex/plugin.json, marketplace.json, agents, skills, hooks, and bundled MCP servers.
+description: Layout of plugins/apex/plugin.json, marketplace.json, agents, skills, hooks, bundled MCP servers, trust boundaries, and enterprise SHA pinning.
 ---
 
 APEX ships as a single Agent Plugins 1.0.0 package from `jonathan-vella/apex-plugins`. Every agent profile, skill, safety hook, JSON schema, and MCP server declaration travels together in versioned release tags.
@@ -11,7 +11,15 @@ APEX ships as a single Agent Plugins 1.0.0 package from `jonathan-vella/apex-plu
 .github/plugin/marketplace.json
 actions/governance-baseline/
   action.yml
+scripts/
+  apex-onboard.mjs
+  prereqs.json
+  setup-linux.sh
+  setup-macos.sh
+  setup-windows.ps1
 plugins/apex/
+  LICENSE
+  README.md
   plugin.json
   mcp.json
   com.github.copilot/
@@ -31,28 +39,91 @@ plugins/apex/
       policy-precheck-subagent.agent.md
     hooks/
       hooks.json
+  server/
+    dist/
+    python/
+    schemas/
+    scripts/
   skills/
     <skill-name>/SKILL.md
 ```
 
 ## Key files
 
-- **`plugins/apex/plugin.json`:** Declares the plugin `name` (`apex`), release version, metadata, and Copilot extension entry points.
-- **`.github/plugin/marketplace.json`:** Catalogs available plugin versions for `copilot plugin marketplace add jonathan-vella/apex-plugins`.
-- **`plugins/apex/mcp.json`:** Registers `apex-mcp` and `apex-azure-mcp` as stdio MCP servers launched automatically by the Copilot host.
-- **`com.github.copilot/agents/*.agent.md`:** Defines 1 visible orchestrator (`apex`) and 12 hidden specialists.
-- **`skills/<name>/SKILL.md`:** Provides 41 focused skills (at release `v1.5.1`), covering Azure services, IaC patterns, diagrams, onboarding, WAF assessments, and RFI/RFP workflows.
-- **`com.github.copilot/hooks/hooks.json`:** Wires `pretool-guard.mjs` to the `preToolUse` hook across platforms.
+- **`plugins/apex/plugin.json`.** Declares the plugin `name` (`apex`), release version, metadata, and Copilot extension entry points.
+- **`.github/plugin/marketplace.json`.** Catalogs available plugin versions for `copilot plugin marketplace add jonathan-vella/apex-plugins`.
+- **`plugins/apex/mcp.json`.** Registers `apex-mcp` and `apex-azure-mcp` as local stdio MCP servers launched automatically by the Copilot host.
+- **`com.github.copilot/agents/*.agent.md`.** Defines 1 visible orchestrator (`APEX`) and 12 hidden specialists (`user-invocable: false`).
+- **`skills/<name>/SKILL.md`.** Provides 41 portable skills (at release `v1.5.2`): 8 user-invocable `/apex-*` slash workflows and 33 auto-loaded domain and engine skills.
+- **`com.github.copilot/hooks/hooks.json`.** Wires `pretool-guard.mjs` to the `preToolUse` hook across platforms.
+
+## Coexistence with `microsoft/azure-skills`
+
+APEX is built to run alongside `microsoft/azure-skills` and `azure-cloud-development` without conflicts:
+
+- **Zero MCP collisions.** Registers `apex-mcp` and `apex-azure-mcp`, and never overwrites a workspace or plugin `azure-mcp` server.
+- **Scoped skill and agent namespaces.** All 41 skills use the `apex-*` prefix. Only the 8 `/apex-*` workflows appear in the `/` picker, and only `APEX` appears in the agent picker.
+
+## Execution and trust boundary
+
+### Frozen inside the pinned plugin commit SHA
+
+- **`apex-mcp` (`server/dist/index.mjs`).** Local `stdio` MCP (`2026-07-28`) server. Workflow state, review tracking, schema validation, and recall run locally; outbound HTTP requests are limited to public catalog queries (`prices.azure.com` for retail pricing, plus `mcr.microsoft.com` and `registry.terraform.io` for AVM version lookups).
+- **Bundled Python and CLI tools (`server/python/`, `server/scripts/`).** Execute locally against workspace files under strict path-containment checks. `apex-onboard.mjs` pins all scaffolded GitHub Actions by 40-character commit SHA.
+- **Advisory `preToolUse` guardrail (`server/scripts/pretool-guard.mjs`).** Reads local stdin JSON only, makes zero network calls, never reads chat transcripts or environment secrets, and exits `0` immediately in workspaces without `agent-output/`.
+
+### External components outside the plugin commit SHA
+
+- **`apex-azure-mcp` (`server/dist/launch-azure-mcp.mjs`).** Launches Microsoft's `@azure/mcp` pinned to exact version `3.0.0` (reusing a verified local `3.0.0` binary when present, otherwise running `npx -y @azure/mcp@3.0.0` honoring `.npmrc` and `NPM_CONFIG_REGISTRY`) with `--mode namespace --read-only` across 44 allowlisted namespaces.
+- **Operator CLIs (`az`, `azd`, `bicep`, `terraform`, `gh`).** Invoked only when you request live Azure discovery, repository onboarding, or an approved Step 6 deployment.
+
+## Enterprise immutable SHA pinning
+
+For regulated or team repositories, pin `apex-plugins` to an immutable peeled commit SHA in `.github/copilot/settings.json`. Resolve any release tag's peeled commit SHA with:
+
+```bash
+git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.5.2^{}'
+```
+
+Then configure `.github/copilot/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "apex-plugins": {
+      "source": "github",
+      "repo": "jonathan-vella/apex-plugins",
+      "ref": "607d1668af149b869eea26ce44559203ba14bea2"
+    }
+  },
+  "enabledPlugins": {
+    "apex@apex-plugins": true
+  }
+}
+```
 
 ## Published JSON schemas
 
-APEX validates workflow contracts against JSON schemas published under `https://apexops.pro/schemas/*.schema.json`:
+APEX validates workflow contracts against all 21 JSON schemas published under `https://apexops.pro/schemas/*.schema.json`:
 
-- [`session-state.schema.json`](/schemas/session-state.schema.json)
-- [`iac-contract.schema.json`](/schemas/iac-contract.schema.json)
-- [`iac-handoff.schema.json`](/schemas/iac-handoff.schema.json)
+- [`assessment-action-register.schema.json`](/schemas/assessment-action-register.schema.json)
+- [`assessment-cost.schema.json`](/schemas/assessment-cost.schema.json)
+- [`assessment-waf-checks.schema.json`](/schemas/assessment-waf-checks.schema.json)
+- [`assessment-waf-scores.schema.json`](/schemas/assessment-waf-scores.schema.json)
+- [`challenge-findings-decisions.schema.json`](/schemas/challenge-findings-decisions.schema.json)
 - [`cost-estimate.schema.json`](/schemas/cost-estimate.schema.json)
+- [`deployment-preview.schema.json`](/schemas/deployment-preview.schema.json)
+- [`diagram-topology.schema.json`](/schemas/diagram-topology.schema.json)
+- [`environment-manifest.schema.json`](/schemas/environment-manifest.schema.json)
 - [`governance-baseline.schema.json`](/schemas/governance-baseline.schema.json)
 - [`governance-constraints.schema.json`](/schemas/governance-constraints.schema.json)
-- [`deployment-preview.schema.json`](/schemas/deployment-preview.schema.json)
-- [`assessment-action-register.schema.json`](/schemas/assessment-action-register.schema.json)
+- [`iac-contract.schema.json`](/schemas/iac-contract.schema.json)
+- [`iac-handoff.schema.json`](/schemas/iac-handoff.schema.json)
+- [`policy-property-map.schema.json`](/schemas/policy-property-map.schema.json)
+- [`repo-defaults.schema.json`](/schemas/repo-defaults.schema.json)
+- [`retail-rate-quote.schema.json`](/schemas/retail-rate-quote.schema.json)
+- [`risk-authorization.schema.json`](/schemas/risk-authorization.schema.json)
+- [`session-state.schema.json`](/schemas/session-state.schema.json)
+- [`sku-manifest.schema.json`](/schemas/sku-manifest.schema.json)
+- [`subnet-plan.schema.json`](/schemas/subnet-plan.schema.json)
+- [`workflow-graph.schema.json`](/schemas/workflow-graph.schema.json)
