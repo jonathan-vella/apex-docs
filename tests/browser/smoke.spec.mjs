@@ -103,27 +103,104 @@ test.describe("APEX Fumadocs static export verification", () => {
     await expect(explorer.getByRole("button", { name: /apex_cost/i })).toBeVisible();
   });
 
-  test("key pages have zero critical or serious axe accessibility violations", async ({
-    page,
+  test("key pages have zero critical or serious axe violations in both light and dark modes", async ({
+    browser,
   }) => {
-    for (const route of [
+    const routes = [
       "/",
       "/docs/start-here/quickstart/",
       "/docs/workflows/delivery/",
       "/docs/architecture/explorer/",
-    ]) {
-      await page.goto(route);
-      await page.waitForLoadState("networkidle");
-      const results = await new AxeBuilder({ page }).analyze();
-      const serious = results.violations.filter((v) =>
-        ["critical", "serious"].includes(v.impact || ""),
-      );
-      expect(
-        serious,
-        `Axe violations on ${route}: ${JSON.stringify(
-          serious.map((v) => ({ id: v.id, impact: v.impact, help: v.help })),
-        )}`,
-      ).toEqual([]);
+    ];
+
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await browser.newContext({ colorScheme });
+      const page = await context.newPage();
+      try {
+        for (const route of routes) {
+          await page.goto(route);
+          await page.waitForLoadState("networkidle");
+          const results = await new AxeBuilder({ page }).analyze();
+          const serious = results.violations.filter((v) =>
+            ["critical", "serious"].includes(v.impact || ""),
+          );
+          expect(
+            serious,
+            `Axe violations (${colorScheme}) on ${route}: ${JSON.stringify(
+              serious.map((v) => ({ id: v.id, impact: v.impact, help: v.help })),
+            )}`,
+          ).toEqual([]);
+        }
+      } finally {
+        await context.close();
+      }
     }
+  });
+
+  test("theme toggle switches monochrome palette and persists across home and docs", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ colorScheme: "light" });
+    const page = await context.newPage();
+    try {
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+
+      const themeToggle = page.getByRole("button", { name: /toggle theme/i }).first();
+      if (!(await themeToggle.isVisible())) {
+        await page.getByRole("button", { name: /toggle menu/i }).click();
+      }
+      await themeToggle.click();
+      await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+
+      await page.goto("/docs/start-here/quickstart/");
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+
+      await page.reload();
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+
+      const darkBg = await page.evaluate(
+        () => getComputedStyle(document.body).backgroundColor,
+      );
+      expect(darkBg).toBe("rgb(10, 10, 10)");
+    } finally {
+      await context.close();
+    }
+  });
+
+  test("landing page has no horizontal overflow across viewports and supports keyboard interactions", async ({
+    page,
+  }) => {
+    for (const width of [375, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `Horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+    }
+
+    const switcher = page.getByTestId("install-switcher");
+    const vscodeTab = switcher.getByRole("tab", { name: "VS Code" });
+    await vscodeTab.focus();
+    await expect(vscodeTab).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(vscodeTab).toHaveAttribute("aria-selected", "true");
+
+    const copyBtn = switcher.getByRole("button", { name: /copy install commands/i });
+    await copyBtn.focus();
+    await expect(copyBtn).toBeFocused();
+
+    const visibleCrosshairs = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("span"))
+        .filter((el) => el.textContent?.trim() === "+")
+        .every((el) => el.getAttribute("aria-hidden") === "true"),
+    );
+    expect(visibleCrosshairs).toBe(true);
   });
 });
