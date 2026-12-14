@@ -1,5 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { REDIRECTS } from "../../scripts/redirects.mjs";
+
+const sourcePin = JSON.parse(
+  readFileSync(join(process.cwd(), "apex-source.json"), "utf8"),
+);
 
 test.describe("APEX Fumadocs static export verification", () => {
   test("landing page renders hero, install switcher, 7-step workflow, and bento cards", async ({
@@ -38,6 +45,8 @@ test.describe("APEX Fumadocs static export verification", () => {
     expect(res.status()).toBe(200);
     const body = await res.text();
     expect(body).toContain("pretool-guard");
+    expect(body).toContain("/docs/reference/skills");
+    expect(body).toContain("apex-adapt-archetype");
 
     await page.goto("/docs/start-here/quickstart/");
     const searchBtn = page.getByRole("button", { name: /search/i }).first();
@@ -47,9 +56,17 @@ test.describe("APEX Fumadocs static export verification", () => {
     await expect(
       page.getByRole("dialog").getByText(/Security and pretool-guard/i).first(),
     ).toBeVisible({ timeout: 10000 });
+
+    await input.fill("apex-adapt-archetype");
+    await expect(
+      page.getByRole("dialog").getByText(/Skills and slash commands/i).first(),
+    ).toBeVisible({ timeout: 10000 });
   });
 
-  test("legacy redirects work and preserve #hash fragments", async ({ page }) => {
+  test("legacy redirects and /architecture-explorer.html work and preserve #hash fragments", async ({
+    page,
+    request,
+  }) => {
     await page.goto("/concepts/workflow/#step-6-deploy");
     await page.waitForURL(/\/docs\/workflows\/delivery\/#step-6-deploy$/);
     await expect(page.locator("#step-6-deploy")).toBeVisible();
@@ -62,6 +79,24 @@ test.describe("APEX Fumadocs static export verification", () => {
 
     await page.goto("/reference/architecture-explorer/");
     await page.waitForURL(/\/docs\/architecture\/explorer\/$/);
+
+    await page.goto("/architecture-explorer.html");
+    await page.waitForURL(/\/docs\/architecture\/explorer\/$/);
+
+    // Verify every unique redirect destination and fragment in scripts/redirects.mjs resolves
+    const uniqueTargets = [...new Set(Object.values(REDIRECTS))];
+    for (const target of uniqueTargets) {
+      const [pathname, fragment] = target.split("#");
+      const res = await request.get(pathname);
+      expect(res.status(), `Redirect target ${pathname} should return 200`).toBe(200);
+      if (fragment) {
+        const html = await res.text();
+        expect(
+          html.includes(`id="${fragment}"`),
+          `Redirect target ${pathname} missing fragment #${fragment}`,
+        ).toBe(true);
+      }
+    }
   });
 
   test("preserved downloads, schemas, CNAME, and .nojekyll return 200", async ({
@@ -93,14 +128,44 @@ test.describe("APEX Fumadocs static export verification", () => {
     expect(schema.type).toBe("object");
   });
 
-  test("Architecture Explorer loads v1.5.1 graph and filters nodes", async ({
+  test("Architecture Explorer loads pinned release graph with all /apex-* edges and filters nodes", async ({
     page,
+    request,
   }) => {
+    const graphRes = await request.get("/architecture-explorer-graph.json");
+    expect(graphRes.status()).toBe(200);
+    const graph = await graphRes.json();
+    expect(graph.sourceTag).toBe(sourcePin.tag);
+    expect(
+      graph.edges.some(
+        (e) => e.from === "agent:apex" && e.to === "skill:apex-github-operations",
+      ),
+    ).toBe(true);
+    expect(
+      graph.edges.some(
+        (e) => e.from === "agent:apex" && e.to === "skill:apex-adapt-archetype",
+      ),
+    ).toBe(true);
+
     await page.goto("/docs/architecture/explorer/");
     const explorer = page.getByTestId("architecture-explorer");
-    await expect(explorer).toContainText("jonathan-vella/apex-plugins@v1.5.1");
+    await expect(explorer).toContainText(
+      `${sourcePin.repository}@${sourcePin.tag}`,
+    );
     await explorer.getByRole("button", { name: /^apex-mcp tool \(8\)$/i }).click();
     await expect(explorer.getByRole("button", { name: /apex_cost/i })).toBeVisible();
+  });
+
+  test("Skills and slash commands reference page renders all 8 workflows", async ({
+    page,
+  }) => {
+    await page.goto("/docs/reference/skills/");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Skills and slash commands/i }),
+    ).toBeVisible();
+    await expect(page.locator("main")).toContainText("/apex-adapt-archetype");
+    await expect(page.locator("main")).toContainText("/apex-github-operations");
+    await expect(page.locator("main")).toContainText("apex-azure-aigateway");
   });
 
   test("key pages have zero critical or serious axe violations in both light and dark modes", async ({

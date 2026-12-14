@@ -3,24 +3,25 @@ title: Prompt reference
 description: Practical prompts for starting delivery workflows, resuming sessions, running WAF assessments, and validating repositories.
 ---
 
-Start every session with clear workload constraints, target region, and IaC preference so `APEX` can capture Step 1 requirements in fewer turns.
+Start every session with clear workload constraints, target region, and IaC preference so `APEX` captures Step 1 requirements in fewer turns.
 
 ## Delivery workflow prompts
 
 ### Start a new workload
 
 ```text
-@APEX Design a private-endpoint Azure Container Apps workload in swedencentral using Bicep (AVM).
+/apex-start
+Build a private, zone-redundant web API and PostgreSQL platform in swedencentral using Bicep (AVM).
 Target budget: $800/month. Production SLA: 99.9%. Require managed identity and Key Vault for secrets.
 ```
 
 ### Resume an existing project
 
 ```text
-/apex-resume
+/apex-resume my-api-platform
 ```
 
-`APEX` reads `agent-output/<project>/_meta/00-session-state.json`, checks pending gates, and continues from the active step.
+`APEX` reads `agent-output/<project>/_meta/00-session-state.json`, checks pending gates via `apex_session(action="handoff")`, and continues from the active step.
 
 ### Switch IaC tool before Step 4
 
@@ -28,12 +29,26 @@ Target budget: $800/month. Production SLA: 99.9%. Require managed identity and K
 Use Terraform (AVM-TF) for Step 4 and Step 5 instead of Bicep. Keep the approved Step 2 architecture and Step 3.5 governance constraints.
 ```
 
+## Targeted architecture, cost, and governance prompts
+
+### Deterministic retail cost estimate
+
+```text
+Using APEX, estimate monthly retail costs for Container Apps (2-10 replicas), PostgreSQL Flexible Server (GP D2ds_v5, HA), and Key Vault in westeurope.
+```
+
+### Live Azure governance discovery
+
+```text
+Run APEX governance discovery against my current Azure subscription and list any Deny policies that affect Storage or Key Vault.
+```
+
 ## Standalone skill prompts
 
 ### Read-only WAF assessment
 
 ```text
-/apex-waf-assess Run an azure-mode WAF and cost assessment for subscription <subscription-id> covering resource groups rg-prod-core and rg-prod-data.
+/apex-waf-assess Run a requirements_led azure-mode WAF and cost assessment for subscription <subscription-id> covering resource groups rg-prod-core and rg-prod-data.
 ```
 
 ### RFI or RFP pursuit package
@@ -45,9 +60,19 @@ Use Terraform (AVM-TF) for Step 4 and Step 5 instead of Bicep. Keep the approved
 ### Repository onboarding and health
 
 ```text
-/apex-onboard Preview governance-baseline and ci-iac-validation modules for this repository.
+/apex-onboard Preview repo-hygiene, git-hooks, and ci-iac-validation modules for this repository.
 ```
 
 ```text
-/apex-health Check plugin runtime, Python FTS5, and MCP server status.
+/apex-health checkAz=true
+```
+
+### GitHub operations and archetype preview
+
+```text
+/apex-github-operations Commit the generated Step 5 Bicep files on a feature branch and open a pull request.
+```
+
+```text
+/apex-adapt-archetype Preview the Contoso University archetype in my vended spoke without deploying.
 ```

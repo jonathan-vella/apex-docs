@@ -7,19 +7,22 @@ Install APEX once through GitHub Copilot CLI. VS Code and GitHub Copilot App rea
 
 ## 1. Install the plugin
 
-Run these two commands in a terminal with GitHub Copilot CLI `1.0.115` or newer:
+Run these commands in a terminal with GitHub Copilot CLI `1.0.115` or newer:
 
 ```bash
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
+copilot plugin list
 ```
 
-If your organization mirrors `github/awesome-copilot`, you can install from that catalog instead:
+If your organization uses the `github/awesome-copilot` catalog, you can install from that marketplace instead:
 
 ```bash
 copilot plugin marketplace add github/awesome-copilot
 copilot plugin install apex@awesome-copilot
 ```
+
+To install Node.js 26 LTS, Python 3.15 + SQLite FTS5, Copilot CLI, and APEX in one step, use the automated per-OS setup scripts documented in [Host setup](/docs/start-here/host-setup/#automated-setup-scripts).
 
 Do not install a second copy inside VS Code after installing through Copilot CLI. Duplicate installs cause conflicting agent registrations.
 
@@ -39,13 +42,20 @@ The health check inspects:
 - `apex-mcp` stdio startup and 8 tools
 - `apex-azure-mcp` (`@azure/mcp@3.0.0`) read-only launch across 44 namespaces
 
-Azure CLI login is probed only when you ask for live Azure checks.
+Azure CLI login is probed only when you request it:
+
+```text
+/apex-health checkAz=true
+```
 
 ## 3. Start a workflow
 
 Pick an entry point based on your task:
 
 - **Deliver new or updated infrastructure.** Select the `APEX` agent and describe your workload, region, and IaC preference (`bicep` or `terraform`), or run `/apex-start`.
+- **Resume an active project.** Run `/apex-resume <project>` to restore verified state and continue from the latest gate.
 - **Assess an existing estate.** Run `/apex-waf-assess` for a read-only Well-Architected Framework and cost review.
-- **Prepare a customer pursuit.** Run `/apex-rfi-rfp` to generate compliance matrices and verify BoQ pricing.
-- **Onboard a repository.** Run `/apex-onboard` to add governance baselines, git hooks, or CI validation workflows.
+- **Prepare a customer pursuit.** Run `/apex-rfi-rfp` to generate compliance matrices and audit BoQ pricing.
+- **Onboard a repository.** Run `/apex-onboard` to add repo defaults, git hooks, PR CI validation, or an optional governance baseline.
+
+See the full list of 8 slash commands and 33 auto-loaded skills in [Skills and slash commands](/docs/reference/skills/).

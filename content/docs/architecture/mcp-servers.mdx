@@ -3,24 +3,32 @@ title: MCP servers
 description: Reference for the 8 apex-mcp tools and the 44 read-only apex-azure-mcp namespaces.
 ---
 
-`plugins/apex/mcp.json` bundles two stdio MCP servers: `apex-mcp` for deterministic local workflow operations and `apex-azure-mcp` for read-only Azure discovery.
+`plugins/apex/mcp.json` bundles two local `stdio` MCP servers: `apex-mcp` for deterministic workflow operations and `apex-azure-mcp` for read-only Azure discovery.
 
 ## `apex-mcp` (8 tools)
 
+`apex-mcp` runs locally over `stdio` (MCP protocol `2026-07-28`) from `${PLUGIN_ROOT}/server/dist/index.mjs`. Session state, review tracking, requirements checks, governance parsing, and recall execute locally on disk. Outbound HTTP calls occur only when fetching public retail pricing (`prices.azure.com` via `apex_cost`) or checking public AVM module registries (`mcr.microsoft.com` and `registry.terraform.io`).
+
 | Tool | Responsibility |
 | --- | --- |
-| `apex_session` | Reads and updates `00-session-state.json`, enforces stage gates, and queries FTS5 recall |
+| `apex_session` | Reads and updates `00-session-state.json`, enforces stage gates, and queries Python 3.15 FTS5 recall |
 | `apex_review` | Runs adversarial review preflight, records `rubber-duck` findings, and validates closures |
 | `apex_requirements` | Validates requirement prompts, answers, and `01-requirements.md` structure |
-| `apex_cost` | Executes the 2-call deterministic Azure Retail Prices API pricing engine |
-| `apex_iac` | Validates IaC contracts, lint/build outputs, and `what-if` or `terraform plan` previews |
-| `apex_catalog` | Serves offline AVM module metadata, deprecation records, and workflow catalog data |
+| `apex_cost` | Executes the 2-call deterministic Azure Retail Prices API pricing engine (`fetch_catalog` and `build_and_publish`) |
+| `apex_iac` | Validates IaC contracts, lint/build outputs, security baselines, and `what-if` or `terraform plan` previews |
+| `apex_catalog` | Serves AVM module metadata, deprecation records, and workflow catalog data |
 | `apex_governance` | Parses Azure Policy assignments, baselines, and constraint artifacts |
 | `apex_health` | Reports plugin version, Node.js, Python FTS5, and MCP server launch status |
 
 ## `apex-azure-mcp` (44 read-only namespaces)
 
-`apex-azure-mcp` pins `@azure/mcp@3.0.0` and launches with `--mode namespace --read-only`. Keeping MCP strictly read-only ensures discovery agents cannot mutate Azure resources. Cloud writes remain isolated to Step 6 after preview, live L3 policy precheck, and explicit human approval.
+`apex-azure-mcp` runs through `${PLUGIN_ROOT}/server/dist/launch-azure-mcp.mjs`, pinning Microsoft's `@azure/mcp@3.0.0` with `--mode namespace --read-only`. Keeping MCP strictly read-only ensures discovery agents cannot mutate Azure resources. Cloud writes remain isolated to Step 6 after preview, live L3 policy precheck, and explicit human approval.
+
+### Launcher and proxy behavior
+
+- Before reusing an `azmcp` binary on `PATH` or under `${PLUGIN_DATA}/bin/`, `launch-azure-mcp.mjs` verifies that `azmcp --version` matches exact version `3.0.0`.
+- When no verified local binary is present, the launcher runs `npx -y @azure/mcp@3.0.0`, inheriting `NPM_CONFIG_REGISTRY` and user `.npmrc` settings for corporate proxies and private npm mirrors.
+- Because the server registers under `apex-azure-mcp`, it coexists with `microsoft/azure-skills` and workspace `azure-mcp` servers with zero name collisions.
 
 The 44 enabled namespaces are:
 

@@ -1,4 +1,4 @@
-# Propose a reviewed APEX source pin update; never merge automatically.
+# Propose a reviewed APEX source pin update from jonathan-vella/apex-plugins; never merge automatically.
 name: Update APEX Source
 on:
   schedule:
@@ -20,33 +20,36 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-      - run: sudo apt-get update && sudo apt-get install -y graphviz
-      - run: npm run test:setup
-      - run: npm run source:update
-      - run: npm run source:prepare
-      - name: Report documentation impact since the last guidance review
+      - name: Sync latest apex-plugins tag, schemas, and Explorer graph
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          REVIEWED=$(node -p 'JSON.parse(require("fs").readFileSync("docs-review.json")).apex.commit')
-          [[ "$REVIEWED" =~ ^[a-f0-9]{40}$ ]] || { echo "::error::Invalid guidance review commit"; exit 1; }
-          git -C .apex-source fetch --depth=1 https://github.com/jonathan-vella/apex.git "$REVIEWED"
-          npm run source:impact -- --output "$RUNNER_TEMP/apex-source-impact.md"
+          npm run source:sync -- --impact-output "$RUNNER_TEMP/apex-source-impact.md"
           cat "$RUNNER_TEMP/apex-source-impact.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Fetch migration provenance for parity tests
+      - name: Check for changes
+        id: diff
         run: |
-          BASELINE=$(node -p 'JSON.parse(require("fs").readFileSync("migration-source.json")).commit')
-          git -C .apex-source fetch --depth=1 https://github.com/jonathan-vella/apex.git "$BASELINE"
-      - run: npm run build && npm run check:links && npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+          if git diff --quiet -- apex-source.json public/architecture-explorer-graph.json public/schemas/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify updated build and tests
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run typecheck
+          npm run build
+          npm run check:links
+          npx playwright install --with-deps chromium
+          npm run test:browser
       - uses: peter-evans/create-pull-request@v8
+        if: steps.diff.outputs.changed == 'true'
         with:
           branch: automation/apex-source
-          commit-message: "docs: Update pinned APEX metadata"
-          title: "docs: Update pinned APEX metadata"
+          commit-message: "docs: update pinned apex-plugins metadata"
+          title: "docs: update pinned apex-plugins metadata"
           body-path: ${{ runner.temp }}/apex-source-impact.md
           add-paths: |
             apex-source.json
             public/architecture-explorer-graph.json
+            public/schemas/

@@ -57,7 +57,7 @@ const CAPABILITIES = [
     index: "05",
     icon: ShieldCheck,
     title: "pretool-guard.mjs safety hook",
-    body: "Blocks mutating az, azd, and terraform commands in APEX workspaces until Step 6 is in_progress and explicit human approval is recorded.",
+    body: "Advisory preToolUse guardrail that blocks mutating az, azd, and terraform commands in APEX workspaces while Step 6 is not in_progress.",
     href: "/docs/architecture/security-guard/",
   },
   {

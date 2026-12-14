@@ -3,7 +3,11 @@ title: Health and diagnostics
 description: Check plugin installation, Node.js, Python FTS5, apex-mcp, and apex-azure-mcp status with /apex-health.
 ---
 
-Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between Windows and WSL2, or hit an MCP startup error.
+Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between Windows and WSL2, or hit an MCP startup error. Pass `checkAz=true` when you also want to verify your active Azure CLI login:
+
+```text
+/apex-health checkAz=true
+```
 
 ## What `/apex-health` checks
 
@@ -11,27 +15,53 @@ Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between
 | --- | --- |
 | Plugin install | `apex` loaded from `~/.copilot/installed-plugins/` |
 | Node.js | `26 LTS` (`>=26.13.1`) on `PATH` |
-| Python + SQLite FTS5 | `>=3.15` with `fts5` compile option enabled |
+| Python + SQLite FTS5 | `>=3.15.0` with `fts5` compile option enabled |
 | `apex-mcp` | Local stdio server responds with 8 tools |
 | `apex-azure-mcp` | `@azure/mcp@3.0.0` launches in `--mode namespace --read-only` across 44 namespaces |
-| Azure CLI (`az`) | Checked only when you request live Azure verification |
+| Azure CLI (`az`) | Checked only when you pass `checkAz=true` |
 
 ## Common issues and fixes
 
 ### Duplicate agents in VS Code
 
-**Cause:** Installing the plugin in Copilot CLI and again via VS Code UI.
+**Cause.** Installing the plugin in Copilot CLI and again through VS Code's marketplace UI.
 
-**Fix:** Remove the duplicate install so only `~/.copilot/installed-plugins/` remains, then reload VS Code.
+**Fix.** Remove the duplicate install so only `~/.copilot/installed-plugins/` remains, then reload VS Code.
+
+### Windows update or uninstall fails with file locks
+
+**Cause.** VS Code's Local Agent Host holds open file handles inside `~/.copilot/installed-plugins/` on Windows.
+
+**Fix.** Close all VS Code and GitHub Copilot App windows, run `copilot plugin update apex@apex-plugins` (or `uninstall`) in PowerShell, then reopen VS Code. If updated agents or MCP tools do not appear right away, open the Command Palette and run **Developer: Restart Local Agent Host**.
 
 ### Windows vs. WSL2 mismatch
 
-**Cause:** Installing the plugin in Windows PowerShell while opening the repository in WSL2 (or the reverse).
+**Cause.** Installing the plugin in Windows PowerShell while opening the repository in WSL2, or the reverse.
 
-**Fix:** Run both `copilot plugin install` and `az login` inside the same host environment where your editor or CLI runs.
+**Fix.** Run `copilot plugin install`, `az login`, and `gh auth` inside the same host environment where your editor or CLI runs.
+
+### `apex-azure-mcp` fails behind a corporate proxy
+
+**Cause.** `npx -y @azure/mcp@3.0.0` cannot reach the public npm registry directly.
+
+**Fix.** Point `NPM_CONFIG_REGISTRY` or your user `.npmrc` to your internal npm mirror. Alternatively, pre-install `@azure/mcp@3.0.0` so `azmcp --version` returns `3.0.0` on `PATH` or under `${PLUGIN_DATA}/bin/`. `launch-azure-mcp.mjs` verifies the exact `3.0.0` version and reuses the local binary without calling `npx`.
+
+### Python FTS5 missing or wrong Python version
+
+**Cause.** Another Python binary precedes Python 3.15+ on your GUI or shell `PATH`.
+
+**Fix.** Run `/apex-health` to inspect the resolved interpreter path, put Python `>=3.15.0` with stdlib `sqlite3` FTS5 first on `PATH`, and confirm with:
+
+```bash
+python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE p USING fts5(x)'); print('FTS5_OK')"
+```
+
+### Copilot CLI `--sandbox` and live deployments
+
+**Behavior.** Copilot CLI `--sandbox` works with `apex-mcp` stdio transport and local workspace reads and writes. Keep sandboxing enabled by default. Only live Azure deployment commands (`azd` or `terraform apply` in Step 6) require host network and Azure credential access after human preview approval.
 
 ### `pretool-guard.mjs` blocked a command
 
-**Cause:** A mutating `az`, `azd`, or `terraform` command ran while Step 6 was not `in_progress`.
+**Cause.** A mutating `az`, `azd`, or `terraform` command ran while Step 6 was not `in_progress`, or the command was ambiguous across multiple APEX projects in `agent-output/`.
 
-**Fix:** Complete Steps 4 and 5, run preview and policy prechecks, and record explicit approval in Step 6 before running deployment writes.
+**Fix.** Complete Steps 4 and 5, run preview and policy prechecks, start Step 6 via `APEX`, and target the specific project path (`infra/bicep/<project>` or `infra/terraform/<project>`) when multiple projects exist in the same workspace.
