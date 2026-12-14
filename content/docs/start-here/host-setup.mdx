@@ -46,7 +46,9 @@ irm https://raw.githubusercontent.com/jonathan-vella/apex-plugins/main/scripts/s
 .\setup-windows.ps1 -Uninstall
 ```
 
-### macOS (Homebrew)
+### macOS (Apple Silicon M1+ + Homebrew) [#macos-homebrew]
+
+Native macOS setup targets Apple Silicon (M1+) with Homebrew.
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/jonathan-vella/apex-plugins/main/scripts/setup-macos.sh
@@ -110,4 +112,6 @@ When updating or uninstalling `apex@apex-plugins` on Windows, close all VS Code 
 
 ### macOS
 
-Install prerequisites with Homebrew or `./setup-macos.sh`. Confirm that Python 3.15+ with SQLite FTS5 is first on your GUI and shell `PATH` before running `/apex-health`.
+Native macOS support targets Apple Silicon (M1+) with Homebrew. Install prerequisites with Homebrew or `./setup-macos.sh`. Confirm that Python 3.15+ with SQLite FTS5 is first on your GUI and shell `PATH` before running `/apex-health`.
+
+On Intel Macs, use GitHub Codespaces, Remote Linux with VS Code Remote SSH, or a local Linux VM running `setup-linux.sh`.
