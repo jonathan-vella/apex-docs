@@ -4,14 +4,14 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <span className="inline-flex items-center gap-2 font-semibold tracking-tight">
+        <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-fd-foreground">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 48 48"
-            width="24"
-            height="24"
+            width="22"
+            height="22"
             aria-hidden="true"
-            className="text-fd-primary"
+            className="text-fd-foreground"
           >
             <path
               d="M36 28H14a6 6 0 0 1-.84-11.94A8 8 0 0 1 28.8 14 6 6 0 0 1 36 20v0a6 6 0 0 1 0 8Z"

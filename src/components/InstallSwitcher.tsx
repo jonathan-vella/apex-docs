@@ -65,10 +65,10 @@ export function InstallSwitcher() {
 
   return (
     <div
-      className="rounded-xl border border-fd-border bg-fd-card shadow-sm"
+      className="min-w-0 border border-fd-border bg-fd-card"
       data-testid="install-switcher"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/50 px-3 py-2">
         <div
           className="inline-flex items-center gap-1"
           role="tablist"
@@ -85,7 +85,7 @@ export function InstallSwitcher() {
                 aria-selected={selected}
                 aria-controls={`panel-${option.id}`}
                 onClick={() => setActiveHost(option.id)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring ${
                   selected
                     ? "bg-fd-primary text-fd-primary-foreground"
                     : "text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-foreground"
@@ -101,11 +101,11 @@ export function InstallSwitcher() {
           type="button"
           onClick={copyCommands}
           aria-label="Copy install commands"
-          className="inline-flex items-center gap-1.5 rounded-md border border-fd-border px-2.5 py-1 text-xs font-medium text-fd-foreground hover:bg-fd-accent"
+          className="inline-flex items-center gap-1.5 border border-fd-border bg-fd-background px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-fd-foreground" aria-hidden="true" />
               Copied
             </>
           ) : (
@@ -128,15 +128,15 @@ export function InstallSwitcher() {
           tabIndex={0}
           role="region"
           aria-label="Install commands"
-          className="flex items-start gap-2.5 overflow-x-auto rounded-lg border border-fd-border bg-fd-background p-3.5 font-mono text-xs leading-6 text-fd-foreground focus:outline-none focus:ring-2 focus:ring-fd-primary"
+          className="flex items-start gap-2.5 overflow-x-auto border border-fd-border bg-fd-background p-3.5 font-mono text-xs leading-6 text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
         >
           <Terminal
-            className="mt-1 h-4 w-4 shrink-0 text-fd-primary"
+            className="mt-1 h-4 w-4 shrink-0 text-fd-muted-foreground"
             aria-hidden="true"
           />
           <pre className="m-0 whitespace-pre">{current.commands}</pre>
         </div>
-        <p className="text-xs text-fd-muted-foreground">{current.note}</p>
+        <p className="text-xs leading-relaxed text-fd-muted-foreground">{current.note}</p>
       </div>
     </div>
   );

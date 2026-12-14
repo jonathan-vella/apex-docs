@@ -116,7 +116,7 @@ export function ArchitectureExplorer() {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm">
+      <div className="border border-red-500/40 bg-red-500/10 p-4 text-sm">
         Failed to load architecture graph: {error}
       </div>
     );
@@ -124,7 +124,7 @@ export function ArchitectureExplorer() {
 
   if (!graph) {
     return (
-      <div className="rounded-lg border border-fd-border bg-fd-card p-6 text-sm text-fd-muted-foreground">
+      <div className="border border-fd-border bg-fd-card p-6 font-mono text-xs text-fd-muted-foreground">
         Loading architecture graph...
       </div>
     );
@@ -132,7 +132,7 @@ export function ArchitectureExplorer() {
 
   return (
     <div className="not-prose space-y-5" data-testid="architecture-explorer">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-fd-border bg-fd-card px-4 py-3 text-xs text-fd-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-fd-border bg-fd-card px-4 py-3 text-xs text-fd-muted-foreground">
         <div className="flex flex-wrap items-center gap-3">
           <span>
             Source:{" "}
@@ -147,7 +147,7 @@ export function ArchitectureExplorer() {
             </strong>
           </span>
         </div>
-        <div>
+        <div className="font-mono">
           <strong className="text-fd-foreground">{graph.nodeCount}</strong> nodes,{" "}
           <strong className="text-fd-foreground">{graph.edgeCount}</strong> edges
         </div>
@@ -158,7 +158,7 @@ export function ArchitectureExplorer() {
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring ${
               selectedCategory === "all"
                 ? "border-fd-primary bg-fd-primary text-fd-primary-foreground"
                 : "border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-accent"
@@ -171,14 +171,14 @@ export function ArchitectureExplorer() {
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring ${
                 selectedCategory === cat.id
                   ? "border-fd-primary bg-fd-primary text-fd-primary-foreground"
                   : "border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-accent"
               }`}
             >
               <span
-                className="h-2 w-2 rounded-full"
+                className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: cat.color }}
                 aria-hidden="true"
               />
@@ -198,15 +198,15 @@ export function ArchitectureExplorer() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter nodes..."
-            className="w-full rounded-md border border-fd-border bg-fd-background py-1.5 pl-8 pr-3 text-xs text-fd-foreground placeholder:text-fd-muted-foreground focus:border-fd-primary focus:outline-none"
+            className="w-full border border-fd-border bg-fd-background py-1.5 pl-8 pr-3 font-mono text-xs text-fd-foreground placeholder:text-fd-muted-foreground focus-visible:border-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
           />
         </label>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="grid max-h-[540px] grid-cols-1 gap-2 overflow-y-auto rounded-lg border border-fd-border bg-fd-card/50 p-3 sm:grid-cols-2">
+        <div className="grid max-h-[540px] grid-cols-1 gap-px overflow-y-auto border border-fd-border bg-fd-border sm:grid-cols-2">
           {filteredNodes.length === 0 ? (
-            <p className="col-span-full py-8 text-center text-sm text-fd-muted-foreground">
+            <p className="col-span-full bg-fd-card py-8 text-center text-sm text-fd-muted-foreground">
               No components match the current filter.
             </p>
           ) : (
@@ -218,21 +218,23 @@ export function ArchitectureExplorer() {
                   key={node.id}
                   type="button"
                   onClick={() => setSelectedNodeId(node.id)}
-                  className={`flex flex-col items-start gap-1 rounded-md border p-3 text-left transition-colors ${
+                  className={`flex flex-col items-start gap-1.5 p-3.5 text-left transition-colors focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring ${
                     isSelected
-                      ? "border-fd-primary bg-fd-card ring-1 ring-fd-primary"
-                      : "border-fd-border bg-fd-card hover:border-fd-primary/50"
+                      ? "bg-fd-accent text-fd-foreground"
+                      : "bg-fd-card hover:bg-fd-accent/50"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
-                    <span className="truncate font-mono text-xs font-semibold text-fd-foreground">
+                    <span className="truncate font-mono text-xs font-medium text-fd-foreground">
                       {node.label}
                     </span>
                     {cat && (
-                      <span
-                        className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium text-white"
-                        style={{ backgroundColor: cat.color }}
-                      >
+                      <span className="inline-flex shrink-0 items-center gap-1 border border-fd-border bg-fd-background px-1.5 py-0.5 font-mono text-[10px] text-fd-foreground">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: cat.color }}
+                          aria-hidden="true"
+                        />
                         {cat.label}
                       </span>
                     )}
@@ -248,15 +250,15 @@ export function ArchitectureExplorer() {
 
         <aside
           aria-label="Selected component details"
-          className="rounded-lg border border-fd-border bg-fd-card p-4"
+          className="border border-fd-border bg-fd-card p-4"
         >
           {selectedNode ? (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-wide text-fd-muted-foreground">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
                   {categoryMap.get(selectedNode.category)?.label ?? selectedNode.category}
                 </div>
-                <h3 className="mt-1 font-mono text-base font-semibold text-fd-foreground">
+                <h3 className="mt-1 font-mono text-base font-medium text-fd-foreground">
                   {selectedNode.label}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-fd-muted-foreground">
@@ -265,8 +267,10 @@ export function ArchitectureExplorer() {
               </div>
 
               <div className="space-y-1 text-xs">
-                <div className="font-medium text-fd-foreground">Repository path</div>
-                <code className="block break-all rounded bg-fd-muted px-2 py-1 font-mono text-[11px] text-fd-foreground">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
+                  Repository path
+                </div>
+                <code className="block break-all border border-fd-border bg-fd-muted px-2 py-1 font-mono text-[11px] text-fd-foreground">
                   {selectedNode.path}
                 </code>
               </div>
@@ -276,7 +280,7 @@ export function ArchitectureExplorer() {
                   href={selectedNode.links.source}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-fd-primary hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-fd-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
                 >
                   View source at {graph.sourceTag}
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -285,7 +289,7 @@ export function ArchitectureExplorer() {
 
               {connections.outgoing.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-fd-foreground">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
                     Outgoing ({connections.outgoing.length})
                   </div>
                   <ul className="max-h-40 space-y-1 overflow-y-auto text-xs">
@@ -294,7 +298,7 @@ export function ArchitectureExplorer() {
                         <button
                           type="button"
                           onClick={() => setSelectedNodeId(target.id)}
-                          className="w-full rounded px-2 py-1 text-left font-mono text-[11px] text-fd-foreground hover:bg-fd-accent"
+                          className="w-full px-2 py-1 text-left font-mono text-[11px] text-fd-foreground hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
                         >
                           <span className="text-fd-muted-foreground">{edge.type}: </span>
                           {target.label}
@@ -307,7 +311,7 @@ export function ArchitectureExplorer() {
 
               {connections.incoming.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-fd-foreground">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
                     Incoming ({connections.incoming.length})
                   </div>
                   <ul className="max-h-40 space-y-1 overflow-y-auto text-xs">
@@ -316,7 +320,7 @@ export function ArchitectureExplorer() {
                         <button
                           type="button"
                           onClick={() => setSelectedNodeId(source.id)}
-                          className="w-full rounded px-2 py-1 text-left font-mono text-[11px] text-fd-foreground hover:bg-fd-accent"
+                          className="w-full px-2 py-1 text-left font-mono text-[11px] text-fd-foreground hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
                         >
                           {source.label}
                           <span className="text-fd-muted-foreground"> ({edge.type})</span>
