@@ -1,9 +1,9 @@
 {
-  "reviewedOn": "2026-12-14",
+  "reviewedOn": "2026-12-17",
   "evidence": "source-review",
   "plugins": {
     "repository": "jonathan-vella/apex-plugins",
-    "tag": "v1.5.2",
-    "commit": "607d1668af149b869eea26ce44559203ba14bea2"
+    "tag": "v1.8.0",
+    "commit": "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3"
   }
 }

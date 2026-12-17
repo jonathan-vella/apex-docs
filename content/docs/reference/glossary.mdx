@@ -3,17 +3,17 @@ title: Glossary
 description: Key terms used across APEX vNext workflows, MCP tools, and storage contracts.
 ---
 
-## Agent Plugins 1.0.0
+## APEX v1.8.0 package set
 
-The GitHub Copilot packaging format (`plugin.json`, `marketplace.json`, `mcp.json`, agents, skills, and hooks) used to distribute APEX vNext.
+Four packages from `jonathan-vella/apex-plugins`: `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops`.
 
 ## `apex-mcp`
 
-The bundled local stdio MCP server exposing 8 deterministic tools: `apex_session`, `apex_review`, `apex_requirements`, `apex_cost`, `apex_iac`, `apex_catalog`, `apex_governance`, and `apex_health`.
+The only bundled MCP server. It runs as local Node stdio and exposes 8 tools: `apex_session`, `apex_review`, `apex_requirements`, `apex_cost`, `apex_iac`, `apex_catalog`, `apex_governance`, and `apex_health`.
 
-## `apex-azure-mcp`
+## Required upstream plugins
 
-Pinned `@azure/mcp@3.0.0` launched in `--mode namespace --read-only` across 44 Azure namespaces for safe discovery.
+`microsoft-docs@awesome-copilot` and `azure@awesome-copilot`. APEX v1.8.0 relies on these packages instead of copied upstream `apex-*` skills.
 
 ## Azure Verified Modules (AVM)
 
@@ -29,7 +29,7 @@ One of the 12 internal APEX agents (`requirements`, `architect`, `design`, `gove
 
 ## `pretool-guard.mjs`
 
-The `preToolUse` command hook that blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces whenever Step 6 is not `in_progress`.
+The `preToolUse` hook that guards seven named upstream workflows, repo-root `azure.yaml` and `.azure` paths, `azd init`, co-located IaC configuration, and the approved Step 6 provision boundary.
 
 ## `rubber-duck`
 

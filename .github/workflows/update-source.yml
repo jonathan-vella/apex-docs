@@ -20,7 +20,7 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - name: Sync latest apex-plugins tag, schemas, and Explorer graph
+      - name: Sync all four apex-plugins trees, schemas, and Explorer graph
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

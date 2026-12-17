@@ -1,28 +1,26 @@
 ---
 title: Quickstart
-description: Install APEX with two GitHub Copilot CLI commands and verify your environment.
+description: Install the APEX v1.8.0 prerequisites and four packages, then verify your environment.
 ---
 
-Install APEX once through GitHub Copilot CLI. VS Code and GitHub Copilot App read the same `~/.copilot/installed-plugins/` directory automatically.
+Install APEX through GitHub Copilot CLI. VS Code and GitHub Copilot App read the same `~/.copilot/installed-plugins/` directory automatically.
 
-## 1. Install the plugin
+## 1. Install prerequisites and packages
 
-Run these commands in a terminal with GitHub Copilot CLI `1.0.115` or newer:
+Run these commands in a terminal with GitHub Copilot CLI `1.0.115` or newer. The `microsoft-docs` and `azure` plugins are mandatory upstream prerequisites.
 
 ```bash
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
 copilot plugin list
 ```
 
-If your organization uses the `github/awesome-copilot` catalog, you can install from that marketplace instead:
-
-```bash
-copilot plugin marketplace add github/awesome-copilot
-copilot plugin install apex@awesome-copilot
-```
-
-To install Node.js 26 LTS, Python 3.15 + SQLite FTS5, Copilot CLI, and APEX in one step, use the automated per-OS setup scripts documented in [Host setup](/docs/start-here/host-setup/#automated-setup-scripts).
+For one-command setup, use the maintained Windows, macOS, or Linux script in [Host setup](/docs/start-here/host-setup/#automated-setup-scripts). The scripts install the prerequisites and all four packages.
 
 Do not install a second copy inside VS Code after installing through Copilot CLI. Duplicate installs cause conflicting agent registrations.
 
@@ -40,7 +38,7 @@ The health check inspects:
 - Node.js runtime (`26 LTS`, `>=26.13.1`)
 - Python runtime (`3.15+` with SQLite FTS5)
 - `apex-mcp` stdio startup and 8 tools
-- `apex-azure-mcp` (`@azure/mcp@3.0.0`) read-only launch across 44 namespaces
+- Prerequisite and companion plugin availability
 
 Azure CLI login is probed only when you request it:
 
@@ -58,4 +56,4 @@ Pick an entry point based on your task:
 - **Prepare a customer pursuit.** Run `/apex-rfi-rfp` to generate compliance matrices and audit BoQ pricing.
 - **Onboard a repository.** Run `/apex-onboard` to add repo defaults, git hooks, PR CI validation, or an optional governance baseline.
 
-See the full list of 8 slash commands and 33 auto-loaded skills in [Skills and slash commands](/docs/reference/skills/).
+See the 8 slash workflows and 18 original skills in [Skills and slash commands](/docs/reference/skills/). Core APEX includes Mermaid as a fallback. Install `apex-diagrams@apex-plugins` for the Python SVG and PNG renderer.

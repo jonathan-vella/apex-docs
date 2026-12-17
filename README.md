@@ -1,6 +1,6 @@
 # APEX documentation
 
-Fumadocs and Next.js static documentation site for [APEX (`apex@apex-plugins`)](https://github.com/jonathan-vella/apex-plugins), served at `https://apexops.pro`.
+Fumadocs and Next.js static documentation site for the four-package [APEX v1.8.0 plugin set](https://github.com/jonathan-vella/apex-plugins), served at `https://apexops.pro`.
 
 The legacy Astro Starlight site is preserved on the `legacy-astro` branch and `legacy-astro-final` tag, and its import provenance remains recorded in [migration-source.json](migration-source.json).
 
@@ -43,7 +43,7 @@ The site pins an annotated release tag and peeled commit SHA in [apex-source.jso
   ```bash
   npm run explorer:generate
   ```
-- Discover the latest semver tag on `jonathan-vella/apex-plugins`, update `apex-source.json`, sync all `public/schemas/*.schema.json` files, and regenerate the Explorer graph:
+- Discover the latest semver tag on `jonathan-vella/apex-plugins`, update `apex-source.json`, ingest the `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` trees, sync all `public/schemas/*.schema.json` files, and regenerate the Explorer graph:
   ```bash
   npm run source:sync
   ```

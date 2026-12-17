@@ -28,15 +28,15 @@ const CAPABILITIES = [
   {
     index: "01",
     icon: Blocks,
-    title: "Agent Plugins 1.0.0",
-    body: "Install once from jonathan-vella/apex-plugins into any repository. No template repo clone and no required dev container.",
+    title: "Four focused plugin packages",
+    body: "Install the core package plus diagrams, RFI and RFP, and operations companions after the two required awesome-copilot prerequisites.",
     href: "/docs/architecture/plugin-architecture/",
   },
   {
     index: "02",
     icon: Server,
-    title: "8 apex-mcp tools and 44 Azure namespaces",
-    body: "Local stdio apex-mcp handles workflow state, pricing, and IaC checks. Pinned @azure/mcp@3.0.0 runs read-only across 44 namespaces.",
+    title: "18 skills and 8 local MCP tools",
+    body: "The four packages add 18 original skills. Only apex-mcp runs as local stdio; no background npx Azure MCP launcher is required.",
     href: "/docs/architecture/mcp-servers/",
   },
   {
@@ -57,7 +57,7 @@ const CAPABILITIES = [
     index: "05",
     icon: ShieldCheck,
     title: "pretool-guard.mjs safety hook",
-    body: "Advisory preToolUse guardrail that blocks mutating az, azd, and terraform commands in APEX workspaces while Step 6 is not in_progress.",
+    body: "The guard names seven upstream Azure workflows, protects root azd paths, and allows provisioning only after the approved Step 6 gate.",
     href: "/docs/architecture/security-guard/",
   },
   {
@@ -97,7 +97,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center">
             <div className="min-w-0 space-y-6">
               <div className="inline-flex items-center gap-2 border border-fd-border bg-fd-card px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
-                <span>Agent Plugins 1.0.0</span>
+                <span>APEX v1.8.0</span>
                 <span aria-hidden="true">/</span>
                 <span className="normal-case text-fd-foreground">apex@apex-plugins</span>
               </div>

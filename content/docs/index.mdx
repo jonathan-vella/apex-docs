@@ -3,14 +3,14 @@ title: APEX documentation
 description: Install and run the APEX Agent Plugin for Azure platform engineering in GitHub Copilot.
 ---
 
-APEX is an Agent Plugins 1.0.0 package for GitHub Copilot. It coordinates Azure requirements, architecture, governance, Bicep or Terraform generation, and gated deployment from your existing repository.
+APEX v1.8.0 is a set of four GitHub Copilot packages. It coordinates Azure requirements, architecture, governance, Bicep or Terraform generation, and gated deployment from your existing repository.
 
 ## Where to start
 
-- [Quickstart](/docs/start-here/quickstart/): Install the plugin with two Copilot CLI commands and run `/apex-health`.
+- [Quickstart](/docs/start-here/quickstart/): Install two upstream prerequisites and four APEX packages, then run `/apex-health`.
 - [Host setup](/docs/start-here/host-setup/): Configure VS Code, GitHub Copilot CLI, or GitHub Copilot App on Windows, WSL2, Linux, or macOS.
 - [Repo onboarding](/docs/start-here/repo-onboarding/): Add optional governance baselines, hooks, and CI checks with `/apex-onboard`.
-- [Migrating from legacy APEX](/docs/start-here/migrating-from-legacy/): Move from `apex-accelerator` template repos and dev containers to the plugin install.
+- [Migrating from legacy APEX](/docs/start-here/migrating-from-legacy/): Move from `apex-accelerator`, or migrate the v1.7 plugin, to the v1.8.0 package set.
 
 ## Core workflows
 
@@ -21,6 +21,6 @@ APEX is an Agent Plugins 1.0.0 package for GitHub Copilot. It coordinates Azure 
 
 ## Reference and architecture
 
-- [Skills and slash commands](/docs/reference/skills/): Browse all 8 `/apex-*` slash workflows and 33 auto-loaded skills.
-- [Agent Plugins 1.0.0 architecture](/docs/architecture/plugin-architecture/): Inspect the plugin layout, trust boundary, enterprise SHA pinning, and all 21 JSON schemas.
+- [Skills and slash commands](/docs/reference/skills/): Browse all 8 `/apex-*` workflows and 18 original skills across four packages.
+- [APEX v1.8.0 architecture](/docs/architecture/plugin-architecture/): Inspect the package layout, trust boundary, enterprise SHA pinning, and all 21 JSON schemas.
 - [Architecture Explorer](/docs/architecture/explorer/): Search the interactive graph generated from `jonathan-vella/apex-plugins`.

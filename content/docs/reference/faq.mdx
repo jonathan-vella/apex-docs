@@ -5,7 +5,7 @@ description: Answers to common questions about installing, running, and governin
 
 ## Do I still need the `apex-accelerator` template repository or dev container?
 
-No. APEX vNext ships as a single GitHub Copilot Agent Plugin (`apex@apex-plugins`). Install it once with Copilot CLI and use it in any existing greenfield or brownfield repository on Windows, WSL2, Linux, or macOS.
+No. APEX v1.8.0 ships as four GitHub Copilot packages. Install the required upstream prerequisites and package set with Copilot CLI, then use them in an existing greenfield or brownfield repository.
 
 ## Can I use APEX in a brownfield repository without copying any APEX files?
 
@@ -15,9 +15,9 @@ Yes. APEX runs in any repository with zero committed APEX files. All project art
 
 Copilot CLI writes the plugin into `~/.copilot/installed-plugins/`. VS Code and Copilot App read that same directory. Installing a second copy through VS Code can create duplicate agent registrations.
 
-## Does APEX work alongside `microsoft/azure-skills`?
+## Does APEX work alongside `awesome-copilot`?
 
-Yes. APEX registers its own `apex-mcp` and `apex-azure-mcp` servers and prefixes all 41 skills with `apex-*`, so both plugins coexist with zero tool-name or server-name collisions.
+Yes. `azure@awesome-copilot` and `microsoft-docs@awesome-copilot` are mandatory APEX prerequisites. APEX no longer copies their skills. Its 18 original skills and one local `apex-mcp` server coexist with those upstream packages.
 
 ## Can I use Git worktrees with APEX?
 
@@ -25,7 +25,7 @@ Yes. Each worktree keeps its own canonical `agent-output/<project>/_meta/00-sess
 
 ## Can APEX deploy to Azure without my permission?
 
-No. `apex-azure-mcp` runs strictly `--read-only`, the advisory `pretool-guard.mjs` hook blocks mutating `az`, `azd`, and `terraform` commands while Step 6 is not `in_progress`, and Step 6 requires a preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval.
+No. Preview and read-only discovery are available before Step 6. The `pretool-guard.mjs` hook blocks repo-root azd files and provision or apply commands until Step 6 has the required preview, policy result, and explicit approval.
 
 ## Why are 12 specialists hidden?
 
@@ -37,4 +37,4 @@ Live policy responses stay in `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<wo
 
 ## How do I update APEX?
 
-Run `copilot plugin update apex@apex-plugins` in your terminal, then run `/apex-health` to verify the new version and MCP servers. On Windows, close all VS Code and GitHub Copilot App windows before updating so open Local Agent Host file handles do not block the update.
+Update `apex@apex-plugins` and install or update all three companion packages. Also update `microsoft-docs@awesome-copilot` and `azure@awesome-copilot`, then run `/apex-health`. On Windows, close VS Code and Copilot App before updating so Local Agent Host file handles do not block the update.

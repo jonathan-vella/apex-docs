@@ -1,71 +1,46 @@
 ---
 title: Skills and slash commands
-description: Catalog of all 8 user-invocable /apex-* slash commands and 33 auto-loaded skills bundled in apex@apex-plugins v1.5.2.
+description: Catalog of 8 slash workflows and 18 original skills across the four APEX v1.8.0 packages.
 ---
 
-`apex@apex-plugins` (`v1.5.2`) bundles 41 portable skills under the `apex-*` namespace. Eight user-invocable workflows appear in the `/` command picker, and 33 background skills (`user-invocable: false`) load automatically when relevant.
+APEX v1.8.0 contains 18 original skills. Eight are user-invocable workflows. Ten load automatically when a task needs them.
 
-## Slash commands (8 user-invocable workflows)
+## Package map
 
-| Command | Purpose |
-| --- | --- |
-| `/apex-start` | Start a gated 7-step greenfield or brownfield Azure delivery workflow |
-| `/apex-resume` | Resume an active project from its latest verified checkpoint (`apex_session(action="handoff")`) |
-| `/apex-onboard` | Opt-in repository onboarding (repo defaults, `lefthook`, repo Copilot hooks, PR IaC validation, and private-repo MG governance baseline OIDC) |
-| `/apex-waf-assess` | Run a read-only standalone 5-pillar Azure Well-Architected and Cost Management assessment (`azure`, `iac`, or `combined`) |
-| `/apex-health` | Verify plugin version, Node.js 26 LTS, Python 3.15 + SQLite FTS5, `apex-mcp`, `apex-azure-mcp`, and optional Azure CLI login (`checkAz=true`) |
-| `/apex-rfi-rfp` | Author and audit customer RFI, RFP, and BAFO pursuit packages, Excel workbooks, and Azure SKU deprecations |
-| `/apex-github-operations` | Create branches, conventional commits, pushes, pull requests, and review-thread replies following target-repository conventions |
-| `/apex-adapt-archetype` | Adapt and preview (`azd provision --preview`) the CoE Contoso University archetype in a vended spoke without deploying |
+| Package | Skills | What it adds |
+| --- | ---: | --- |
+| `apex@apex-plugins` | 14 | Core delivery orchestration, WAF assessment, onboarding, health, Mermaid, and nine implementation skills |
+| `apex-diagrams@apex-plugins` | 1 | Python SVG and PNG architecture diagrams |
+| `apex-rfi-rfp@apex-plugins` | 1 | RFI, RFP, and BAFO pursuit package workflow |
+| `apex-ops@apex-plugins` | 2 | GitHub operations and approved archetype adaptation |
 
-## Auto-loaded domain and engine skills (33 skills)
+## Slash workflows
 
-Background skills stay out of the `/` menu so the picker remains focused. `APEX` and its 12 hidden specialists load them on demand.
+| Command | Package | Purpose |
+| --- | --- | --- |
+| `/apex-start` | `apex` | Start a gated seven-step Azure delivery workflow |
+| `/apex-resume` | `apex` | Resume from the latest verified project checkpoint |
+| `/apex-onboard` | `apex` | Add optional repository defaults, hooks, CI, or a governance baseline |
+| `/apex-waf-assess` | `apex` | Assess an existing Azure or IaC workload against the five WAF pillars |
+| `/apex-health` | `apex` | Verify runtimes, prerequisites, plugins, and local `apex-mcp` health |
+| `/apex-rfi-rfp` | `apex-rfi-rfp` | Build and audit compliance matrices, BoQ pricing, and Excel evidence |
+| `/apex-github-operations` | `apex-ops` | Run authorized branch, commit, issue, push, and pull request operations |
+| `/apex-adapt-archetype` | `apex-ops` | Adapt and preview an approved archetype without provisioning |
 
-### Workflow and discovery (2)
+## Auto-loaded core skills
 
-- `apex-workflow-engine`: Core 7-step stage transitions, gate enforcement, and session contracts.
-- `apex-discover-skills`: APEX skill catalog lookup and collision-free upstream skill discovery.
+- `apex-azure-adr`: Architecture Decision Record structure.
+- `apex-azure-artifacts`: Required artifact names, formatting, and schemas.
+- `apex-azure-bicep-patterns`: Bicep AVM composition and validation patterns.
+- `apex-azure-defaults`: Azure security, networking, naming, and pairing defaults.
+- `apex-azure-governance-discovery`: L0 to L3 Azure Policy discovery and reconciliation.
+- `apex-iac-common`: Shared IaC path, contract, naming, tagging, preview, and approval rules.
+- `apex-mermaid`: Editable Mermaid diagrams and the core fallback when `apex-diagrams` is absent.
+- `apex-terraform-patterns`: Terraform AVM-TF composition, testing, and import patterns.
+- `apex-workflow-engine`: Seven-step transitions, gates, reviews, and session contracts.
 
-### Architecture, identity, and AI (13)
+## Companion skill
 
-- `apex-azure-defaults`: Baseline Azure security, networking, naming, and cross-resource pairing checks.
-- `apex-azure-adr`: Architecture Decision Record authoring and review structure.
-- `apex-azure-artifacts`: Standard artifact formatting and deliverable schemas.
-- `apex-azure-compute`: VM SKU selection, quotas, Capacity Reservations, and maintenance planning.
-- `apex-azure-kubernetes`: AKS architecture, AKS Automatic, and Node Auto-Provisioning readiness.
-- `apex-airunway-aks-setup`: AI Runway GPU and model serving setup on AKS.
-- `apex-azure-aigateway`: Azure API Management AI Gateway governance and routing patterns.
-- `apex-entra-agent-id`: Entra Agent Identity Blueprints and `fmi_path` / OBO token flows.
-- `apex-entra-app-registration`: Entra application registration, federated credentials, and least-privilege scopes.
-- `apex-microsoft-foundry`: Precedence-guarded upstream Foundry pointer and APEX enterprise infrastructure routing.
-- `apex-azure-storage`: Storage account tiers, private endpoints, encryption, and lifecycle patterns.
-- `apex-azure-rbac`: Least-privilege Azure RBAC role selection and scope design.
-- `apex-azure-quotas`: Read-only quota verification runners across target regions.
+- `apex-python-diagrams`: Python SVG and PNG Azure architecture diagrams from `apex-diagrams@apex-plugins`.
 
-### IaC and deployment (6)
-
-- `apex-iac-common`: Shared IaC contract rules, naming, tagging, and parameter conventions.
-- `apex-azure-bicep-patterns`: Bicep Azure Verified Modules (AVM) composition and linting patterns.
-- `apex-terraform-patterns`: Terraform AVM-TF composition, `.tftest.hcl` mock testing, and brownfield import patterns.
-- `apex-azure-prepare`: Composable App Service, Static Web Apps, SQL Managed Instance, and Aspire preparation checks.
-- `apex-azure-validate`: Bicep/Terraform validation, cycle checks, Aspire checks, and preflight scripts.
-- `apex-azure-deploy`: Gated Step 6 deployment execution after preview and L3 policy precheck.
-
-### Governance, assessments, and operations (9)
-
-- `apex-azure-governance-discovery`: Live L0 to L3 Azure Policy discovery across Management Groups and subscriptions.
-- `apex-azure-compliance`: Read-only security posture checks, Key Vault expiration audits, and orphaned resource detection.
-- `apex-azure-cost-optimization`: FinOps utilization analysis, VM and Redis rightsizing, and cost forecasts.
-- `apex-azure-reliability`: Read-only zone redundancy, health probe, and failover checks for App Service and Functions.
-- `apex-azure-resources`: Resource inventory and configuration inspection.
-- `apex-azure-diagnostics`: Container Apps, AKS, App Service, Functions, Durable Functions, and Service Bus troubleshooting.
-- `apex-azure-kusto`: KQL query guidance for Azure Monitor and Log Analytics diagnostics.
-- `apex-azure-cloud-migrate`: AWS, GCP, Heroku, Kubernetes, and Container Apps migration readiness guides.
-- `apex-azure-upgrade`: Read-only Windows-to-Linux dependency scans, Functions Consumption to Flex Consumption, and Redis to Azure Managed Redis upgrade assessments.
-
-### Diagrams and documentation (3)
-
-- `apex-python-diagrams`: Pure Python stdlib 4K SVG and PNG Azure Architecture Center diagrams (`dlib.py` and `topology_render.py` with embedded Azure v23 icons).
-- `apex-mermaid`: Editable Mermaid architecture, sequence, and dependency diagrams.
-- `apex-microsoft-docs`: Grounded Microsoft Learn documentation lookup and citation rules.
+The 23 copied upstream `apex-*` skills from earlier releases are not part of v1.8.0. Azure skills come from `azure@awesome-copilot`, and Microsoft documentation skills come from `microsoft-docs@awesome-copilot`.

@@ -1,23 +1,25 @@
 ---
 title: Security and pretool-guard.mjs
-description: How APEX blocks unapproved cloud mutations with pretool-guard.mjs, read-only MCP, and explicit Step 6 gates.
+description: How APEX guards upstream workflows, repository paths, previews, and Step 6 provisioning.
 ---
 
-APEX layers read-only discovery, an advisory shell guardrail, and explicit Step 6 gates so planning and code generation agents do not deploy or mutate Azure infrastructure by accident.
+APEX applies local `preToolUse` guards and an explicit Step 6 approval gate. Read-only analysis, diagrams, and previews remain available before Step 6. Provisioning does not.
 
 ## Layered controls
 
-1. **Read-only Azure MCP.** `apex-azure-mcp` runs `@azure/mcp@3.0.0` with `--mode namespace --read-only`. Discovery agents have no write tools through MCP.
-2. **Advisory `preToolUse` guard hook.** `plugins/apex/com.github.copilot/hooks/hooks.json` registers a `preToolUse` command hook invoking `${PLUGIN_ROOT}/server/scripts/pretool-guard.mjs` across bash, PowerShell, Windows, macOS, and Linux.
-3. **Three-part Step 6 gate.** Deployment requires an approved `05-iac-handoff.json`, a summarized `az deployment what-if` or `terraform plan` preview, a `PROCEED` verdict from `policy-precheck-subagent`, and explicit human approval in the session.
+1. **Seven named upstream workflow guards.** APEX controls these upstream skills: `azure-prepare`, `azure-validate`, `azure-deploy`, `azure-enterprise-infra-planner`, `azure-app-onboard`, `azure-app-onboard-prereq`, and `discover-azure-skills`.
+2. **Repository path rules.** The guard blocks repo-root `azure.yaml`, `.azure`, and `.azure/plan.md`, and blocks repository-root `azd init`.
+3. **Co-located IaC.** Put `azure.yaml` at `infra/bicep/<project>/azure.yaml` or `infra/terraform/<project>/azure.yaml` and set `infra.path: .`.
+4. **Step 6 gate.** Preview may run before Step 6. Provisioning requires an approved handoff, summarized preview, live policy precheck, and explicit owner approval in Step 6.
 
 ## How `pretool-guard.mjs` works
 
-When a shell tool call runs inside a workspace containing `agent-output/`, `pretool-guard.mjs` inspects the command string from stdin JSON and reads `agent-output/<project>/_meta/00-session-state.json`:
+When a guarded tool call runs in an APEX workspace, the hook inspects the command, path, and `agent-output/<project>/_meta/00-session-state.json`.
 
-- **Matched mutating commands.** Blocks `az deployment {sub,group,mg,tenant} create`, `az group create/delete`, `az resource delete`, `az policy {assignment,definition,set-definition,exemption} create/delete`, `azd up/provision/down/deploy`, and `terraform apply/destroy` whenever Step 6 (`steps["6"].status`) is not `in_progress`.
-- **Multi-project disambiguation.** When multiple APEX projects exist in `agent-output/`, the guard blocks mutating commands unless the command targets a specific project path (`infra/bicep/<project>`, `infra/terraform/<project>`, or `agent-output/<project>`) whose Step 6 is `in_progress`.
-- **Read-only and preview commands pass.** Commands such as `what-if`, `terraform plan`, `terraform validate`, `bicep build`, `show`, and `list` are always allowed.
-- **Advisory and local only.** `pretool-guard.mjs` checks Step 6 session status only (human approval is enforced by the Step 6 workflow gate). It makes zero network calls, never reads chat transcripts or environment secrets, and exits `0` immediately in non-APEX workspaces.
+- It blocks the seven named upstream workflows when they conflict with APEX's delivery path.
+- It blocks writes to repo-root `azure.yaml`, `.azure`, and `.azure/plan.md`, including `azd init` at the repository root.
+- It accepts `azure.yaml` only beside the selected project under `infra/bicep/<project>` or `infra/terraform/<project>`, with `infra.path: .`.
+- It permits read-only discovery, lint, validation, `az deployment what-if`, `azd ... --preview`, and `terraform plan` before Step 6.
+- It blocks provision and apply until the APEX Step 6 state and approval evidence are present.
 
 For team repositories that require fixed plugin revisions, see [Enterprise immutable SHA pinning](/docs/architecture/plugin-architecture/#enterprise-immutable-sha-pinning).
