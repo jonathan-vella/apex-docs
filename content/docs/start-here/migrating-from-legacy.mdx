@@ -1,36 +1,72 @@
 ---
-title: Migrating from legacy APEX
-description: Move from legacy apex-accelerator template repositories and dev containers to the APEX Agent Plugin.
+title: Migrating to APEX v1.8.0
+description: Move from apex-accelerator or the monolithic v1.7 plugin to the APEX v1.8.0 package set.
 ---
 
 Legacy APEX required cloning the `apex-accelerator` template repository and running inside a pinned dev container with copied `.github/agents/`, `.github/instructions/`, and `.github/skills/` folders.
 
-APEX vNext replaces that model with a single Agent Plugins 1.0.0 package (`apex@apex-plugins`) installed into your Copilot host.
+APEX v1.8.0 replaces that model with four packages. The `apex` package owns the orchestrator, 12 hidden specialists, core skills, guard, and local MCP server. Companion packages own Python diagrams, RFI/RFP workflows, and operations skills.
 
 ## What changed
 
-| Area | Legacy APEX (`apex-accelerator`) | APEX vNext (`apex@apex-plugins`) |
+| Area | APEX v1.7 or `apex-accelerator` | APEX v1.8.0 |
 | --- | --- | --- |
-| Distribution | Template repository clone | Two-command Copilot CLI plugin install |
+| Distribution | Template repo or monolithic plugin | Two upstream prerequisites plus four packages |
 | Dev container | Required for tools and scripts | Optional; runs natively on Windows, WSL2, Linux, macOS |
-| Updates | Manual template sync or rebase | `copilot plugin update apex@apex-plugins` |
+| Updates | Manual sync or single-package update | Managed host update for all installed packages |
 | Agents | Multiple visible numbered agents (`01-Orchestrator`, `02-Requirements`, etc.) | One visible `APEX` orchestrator + 12 hidden specialists + `rubber-duck` |
-| MCP servers | Workspace `.vscode/mcp.json` | Bundled `plugins/apex/mcp.json` (`apex-mcp` + read-only `apex-azure-mcp`) |
+| Skills | 23 copied upstream `apex-*` skills in earlier packages | 18 original APEX skills; Azure and Microsoft docs content comes from `awesome-copilot` |
+| MCP servers | `apex-mcp` plus an Azure background launcher | One local stdio `apex-mcp`; `apex_cost fetch_catalog` alone may call Azure Retail Prices |
 | Repo setup | Mandatory template files | Opt-in `/apex-onboard` modules |
 
-## Migration steps
+## Manual v1.7 to v1.8 migration
 
-1. Install the plugin on your host:
+1. Install both mandatory upstream prerequisites:
+
+```bash
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
+```
+
+2. Update the core package and install the three companions:
+
+```bash
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin update apex@apex-plugins
+copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
+copilot plugin list
+```
+
+3. Run `/apex-health`. Remove any workspace `apex-azure-mcp` registration and copied upstream `apex-*` skill folders after the health check passes. Keep your `agent-output/<project>/` and existing IaC.
+4. Keep `azure.yaml` beside the project IaC at `infra/bicep/<project>/azure.yaml` or `infra/terraform/<project>/azure.yaml`, with `infra.path: .`. Remove or migrate repo-root `azure.yaml`, `.azure`, and `.azure/plan.md`. Do not run `azd init` at the repository root.
+5. Run `/apex-onboard` if you want optional governance, hooks, or CI modules.
+
+## Automated migration
+
+The v1.8.0 setup scripts install both upstream prerequisites and all four APEX packages. They also update or uninstall the full package set.
+
+```bash
+# Windows
+.\setup-windows.ps1 -Update
+
+# macOS or Linux
+./setup-macos.sh --update
+./setup-linux.sh --update
+```
+
+See [Host setup](/docs/start-here/host-setup/#automated-setup-scripts) to download the pinned `v1.8.0` scripts.
+
+## Migrating an `apex-accelerator` clone
 
 ```bash
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
 ```
 
-2. Run `/apex-health` in your repository to verify Node.js `26 LTS`, Python `3.15+` with FTS5, and both MCP servers.
-3. Keep your existing `agent-output/<project>/` and `infra/` folders. APEX reads existing project artifacts in place.
-4. Remove copied legacy `.github/agents/` and `.vscode/mcp.json` entries for APEX once you confirm the plugin loads cleanly, so old numbered agents do not duplicate the plugin agents.
-5. Run `/apex-onboard` if you want to opt into `governance-baseline`, `git-hooks`, or `ci-iac-validation`.
+Also install the two prerequisites and three companion packages shown above. Keep existing `agent-output/<project>/` and `infra/` content. After `/apex-health` succeeds, remove copied APEX `.github/agents/` and `.vscode/mcp.json` entries so duplicate agents or servers do not load.
 
 ## Legacy documentation snapshot
 

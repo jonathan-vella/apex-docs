@@ -1,35 +1,25 @@
 ---
-title: MCP servers
-description: Reference for the 8 apex-mcp tools and the 44 read-only apex-azure-mcp namespaces.
+title: Local apex-mcp server
+description: Reference for the single local stdio apex-mcp server and its 8 tools.
 ---
 
-`plugins/apex/mcp.json` bundles two local `stdio` MCP servers: `apex-mcp` for deterministic workflow operations and `apex-azure-mcp` for read-only Azure discovery.
+`plugins/apex/mcp.json` registers one local stdio server, `apex-mcp`. It starts with Node from `${PLUGIN_ROOT}/server/dist/index.mjs`. APEX v1.8.0 does not register `apex-azure-mcp` and has no background `npx` Azure launcher.
 
 ## `apex-mcp` (8 tools)
 
-`apex-mcp` runs locally over `stdio` (MCP protocol `2026-07-28`) from `${PLUGIN_ROOT}/server/dist/index.mjs`. Session state, review tracking, requirements checks, governance parsing, and recall execute locally on disk. Outbound HTTP calls occur only when fetching public retail pricing (`prices.azure.com` via `apex_cost`) or checking public AVM module registries (`mcr.microsoft.com` and `registry.terraform.io`).
+Session state, review tracking, requirements checks, governance parsing, IaC checks, and recall execute locally. The catalog is bundled. `apex_cost fetch_catalog` is the tool path that can call the public Azure Retail Prices API at `prices.azure.com`.
 
 | Tool | Responsibility |
 | --- | --- |
-| `apex_session` | Reads and updates `00-session-state.json`, enforces stage gates, and queries Python 3.15 FTS5 recall |
-| `apex_review` | Runs adversarial review preflight, records `rubber-duck` findings, and validates closures |
-| `apex_requirements` | Validates requirement prompts, answers, and `01-requirements.md` structure |
-| `apex_cost` | Executes the 2-call deterministic Azure Retail Prices API pricing engine (`fetch_catalog` and `build_and_publish`) |
-| `apex_iac` | Validates IaC contracts, lint/build outputs, security baselines, and `what-if` or `terraform plan` previews |
-| `apex_catalog` | Serves AVM module metadata, deprecation records, and workflow catalog data |
+| `apex_session` | Manages session state, gates, checkpoints, review operations, recall search, and assessment records |
+| `apex_review` | Runs review preflight, records rubber-duck findings, and validates findings and decisions |
+| `apex_requirements` | Validates native question forms, requirements payloads, and `.apex/defaults.json` |
+| `apex_cost` | Fetches or reuses retail rates, builds deterministic estimates, and validates SKU evidence |
+| `apex_iac` | Validates IaC contracts, policy, security, previews, AVM pins, and deployment inputs |
+| `apex_catalog` | Queries bundled AVM metadata, Azure deprecations, and workflow catalog data offline |
 | `apex_governance` | Parses Azure Policy assignments, baselines, and constraint artifacts |
-| `apex_health` | Reports plugin version, Node.js, Python FTS5, and MCP server launch status |
+| `apex_health` | Reports runtime, plugin, FTS5, credential, prerequisite, companion, and storage status |
 
-## `apex-azure-mcp` (44 read-only namespaces)
+## Azure access
 
-`apex-azure-mcp` runs through `${PLUGIN_ROOT}/server/dist/launch-azure-mcp.mjs`, pinning Microsoft's `@azure/mcp@3.0.0` with `--mode namespace --read-only`. Keeping MCP strictly read-only ensures discovery agents cannot mutate Azure resources. Cloud writes remain isolated to Step 6 after preview, live L3 policy precheck, and explicit human approval.
-
-### Launcher and proxy behavior
-
-- Before reusing an `azmcp` binary on `PATH` or under `${PLUGIN_DATA}/bin/`, `launch-azure-mcp.mjs` verifies that `azmcp --version` matches exact version `3.0.0`.
-- When no verified local binary is present, the launcher runs `npx -y @azure/mcp@3.0.0`, inheriting `NPM_CONFIG_REGISTRY` and user `.npmrc` settings for corporate proxies and private npm mirrors.
-- Because the server registers under `apex-azure-mcp`, it coexists with `microsoft/azure-skills` and workspace `azure-mcp` servers with zero name collisions.
-
-The 44 enabled namespaces are:
-
-`documentation`, `get_azure_bestpractices`, `aks`, `applens`, `appservice`, `role`, `azurebackup`, `azureterraform`, `azureterraformbestpractices`, `acr`, `advisor`, `bicepschema`, `cloudarchitect`, `compute`, `containerapps`, `cosmos`, `deploy`, `eventgrid`, `eventhubs`, `fileshares`, `functionapp`, `functions`, `quota`, `monitor`, `applicationinsights`, `mysql`, `optimization`, `policy`, `postgres`, `pricing`, `redis`, `resiliency`, `resourcehealth`, `servicebus`, `sql`, `storage`, `storagesync`, `virtualdesktop`, `wellarchitectedframework`, `workbooks`, `kusto`, `subscription_list`, `group_list`, `group_resource_list`.
+Live Azure and Microsoft documentation work comes from the mandatory `azure@awesome-copilot` and `microsoft-docs@awesome-copilot` plugins plus explicit operator CLI commands. Preview can run before Step 6. Azure provisioning remains behind the approved Step 6 gate.

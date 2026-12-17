@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Discovers the latest annotated semver tag on jonathan-vella/apex-plugins,
- * updates apex-source.json, syncs plugins/apex/server/schemas/*.schema.json
- * into public/schemas/, regenerates public/architecture-explorer-graph.json,
- * and writes a concise impact summary when --impact-output <path> is supplied.
+ * updates apex-source.json, syncs schemas from all four plugin packages into
+ * public/schemas/, regenerates public/architecture-explorer-graph.json, and
+ * writes a concise impact summary when --impact-output <path> is supplied.
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,6 +15,7 @@ const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pinPath = join(root, "apex-source.json");
 const currentPin = JSON.parse(readFileSync(pinPath, "utf8"));
 const repo = currentPin.repository || "jonathan-vella/apex-plugins";
+const pluginNames = ["apex", "apex-diagrams", "apex-rfi-rfp", "apex-ops"];
 
 const args = process.argv.slice(2);
 let impactOutput = null;
@@ -107,13 +108,15 @@ const nextPin = {
 };
 writeFileSync(pinPath, `${JSON.stringify(nextPin, null, 2)}\n`, "utf8");
 
-// Sync schemas from plugins/apex/server/schemas/
 const tree = await fetchJson(`repos/${repo}/git/trees/${targetTag}?recursive=1`);
 const schemaPaths = (tree.tree || [])
   .filter(
     (entry) =>
       entry.type === "blob" &&
-      /^plugins\/apex\/server\/schemas\/[^/]+\.schema\.json$/.test(entry.path),
+      pluginNames.some((pluginName) =>
+        entry.path.startsWith(`plugins/${pluginName}/`) &&
+        /\/server\/schemas\/[^/]+\.schema\.json$/.test(entry.path),
+      ),
   )
   .map((entry) => entry.path)
   .sort();
@@ -150,6 +153,7 @@ const summaryLines = [
   `- **Repository:** \`${repo}\``,
   `- **Previous pin:** \`${currentPin.tag || "unknown"}\` (\`${currentPin.commit || "unrecorded"}\`)`,
   `- **New pin:** \`${targetTag}\` (\`${targetCommit}\`)`,
+  `- **Plugin trees checked:** ${pluginNames.map((name) => `\`${name}\``).join(", ")}`,
   `- **Schemas checked:** ${schemaPaths.length} (${updatedSchemas.length} updated)`,
   ``,
   `> Automated source sync updates \`apex-source.json\`, \`public/architecture-explorer-graph.json\`, and \`public/schemas/\`. Review maintained documentation against \`${targetTag}\` and update \`docs-review.json\` manually after verification.`,

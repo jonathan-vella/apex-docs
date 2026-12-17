@@ -21,9 +21,17 @@ test.describe("APEX Fumadocs static export verification", () => {
     ).toBeVisible();
 
     const switcher = page.getByTestId("install-switcher");
-    await expect(switcher).toContainText(
+    for (const command of [
+      "copilot plugin install microsoft-docs@awesome-copilot",
+      "copilot plugin install azure@awesome-copilot",
       "copilot plugin marketplace add jonathan-vella/apex-plugins",
-    );
+      "copilot plugin install apex@apex-plugins",
+      "copilot plugin install apex-diagrams@apex-plugins",
+      "copilot plugin install apex-rfi-rfp@apex-plugins",
+      "copilot plugin install apex-ops@apex-plugins",
+    ]) {
+      await expect(switcher).toContainText(command);
+    }
     await switcher.getByRole("tab", { name: "VS Code" }).click();
     await expect(switcher).toContainText("shared ~/.copilot/installed-plugins/");
     await switcher.getByRole("tab", { name: "Copilot App" }).click();
@@ -135,7 +143,34 @@ test.describe("APEX Fumadocs static export verification", () => {
     const graphRes = await request.get("/architecture-explorer-graph.json");
     expect(graphRes.status()).toBe(200);
     const graph = await graphRes.json();
+    expect(sourcePin.tag).toBe("v1.8.0");
+    expect(sourcePin.commit).toBe(
+      "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3",
+    );
     expect(graph.sourceTag).toBe(sourcePin.tag);
+    expect(graph.sourceCommit).toBe(sourcePin.commit);
+    expect(
+      graph.categories.find((category) => category.id === "package")?.count,
+    ).toBe(4);
+    expect(
+      graph.categories.find((category) => category.id === "workflow")?.count,
+    ).toBe(8);
+    expect(graph.categories.find((category) => category.id === "skill")?.count).toBe(
+      10,
+    );
+    for (const packageName of [
+      "apex",
+      "apex-diagrams",
+      "apex-rfi-rfp",
+      "apex-ops",
+    ]) {
+      expect(graph.nodes.some((node) => node.id === `package:${packageName}`)).toBe(
+        true,
+      );
+    }
+    expect(graph.nodes.some((node) => node.id === "mcp:apex-azure-mcp")).toBe(
+      false,
+    );
     expect(
       graph.edges.some(
         (e) => e.from === "agent:apex" && e.to === "skill:apex-github-operations",
@@ -156,7 +191,7 @@ test.describe("APEX Fumadocs static export verification", () => {
     await expect(explorer.getByRole("button", { name: /apex_cost/i })).toBeVisible();
   });
 
-  test("Skills and slash commands reference page renders all 8 workflows", async ({
+  test("Skills and slash commands reference page renders four-package v1.8 workflows", async ({
     page,
   }) => {
     await page.goto("/docs/reference/skills/");
@@ -165,7 +200,11 @@ test.describe("APEX Fumadocs static export verification", () => {
     ).toBeVisible();
     await expect(page.locator("main")).toContainText("/apex-adapt-archetype");
     await expect(page.locator("main")).toContainText("/apex-github-operations");
-    await expect(page.locator("main")).toContainText("apex-azure-aigateway");
+    await expect(page.locator("main")).toContainText("apex-diagrams");
+    await expect(page.locator("main")).toContainText("apex-rfi-rfp");
+    await expect(page.locator("main")).toContainText("apex-ops");
+    await expect(page.locator("main")).not.toContainText("apex-azure-aigateway");
+    await expect(page.locator("main")).not.toContainText("apex-azure-mcp");
   });
 
   test("key pages have zero critical or serious axe violations in both light and dark modes", async ({

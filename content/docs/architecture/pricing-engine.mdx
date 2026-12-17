@@ -10,7 +10,7 @@ APEX never relies on LLM memory for Azure pricing. Step 2 (`cost-estimate-subage
 1. **`fetch_catalog`.** Queries Microsoft's unauthenticated public Azure Retail Prices REST API (`https://prices.azure.com/api/retail/prices`) for the target region, currency, and SKU meters, normalizing units of measure, filtering free-tier and promotional meters, aliasing service names, disambiguating `StorageV2`, and skipping confirmed-zero Bandwidth queries. Verified rate quotes are cached locally for 24 hours.
 2. **`build_and_publish`.** Applies quantities, hours, and pricing tiers against the fetched meter records, computes SHA-256 meter evidence hashes (`cost-estimate-v2`), and emits schema-validated JSON plus Markdown cost tables and charts.
 
-When valid cached rate evidence already exists within the 24-hour window, `apex_cost` completes with zero live network calls while preserving the exact meter hashes.
+When valid cached rate evidence exists within the 24-hour window, `apex_cost` completes with zero live network calls while preserving the exact meter hashes. The `fetch_catalog` action is the pricing operation that can call Azure Retail Prices.
 
 ## Determinism guarantees
 
