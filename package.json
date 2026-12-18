@@ -33,7 +33,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "jsdom": "^30.1.2",
-    "postcss": "^8.5.0",
+    "postcss": "^8.5.35",
     "serve": "^14.2.5",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
