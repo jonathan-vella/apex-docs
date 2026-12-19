@@ -5,7 +5,7 @@ description: Answers to common questions about installing, running, and governin
 
 ## Do I still need the `apex-accelerator` template repository or dev container?
 
-No. APEX v1.8.0 ships as four GitHub Copilot packages. Install the required upstream prerequisites and package set with Copilot CLI, then use them in an existing greenfield or brownfield repository.
+No. APEX v1.9.0 ships as four Agent Plugins 1.1.0 packages. Install the required upstream prerequisites and package set with Copilot CLI, then use them in an existing greenfield or brownfield repository.
 
 ## Can I use APEX in a brownfield repository without copying any APEX files?
 
@@ -37,4 +37,4 @@ Live policy responses stay in `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<wo
 
 ## How do I update APEX?
 
-Update `apex@apex-plugins` and install or update all three companion packages. Also update `microsoft-docs@awesome-copilot` and `azure@awesome-copilot`, then run `/apex-health`. On Windows, close VS Code and Copilot App before updating so Local Agent Host file handles do not block the update.
+Run the v1.9.0 setup script with its update option, or update all six installed package references: the two `awesome-copilot` prerequisites, `apex`, and the three companions. Use `copilot plugin install <package-reference>` for a package that is not installed, then run `/apex-health`. On Windows, close VS Code and Copilot App before updating so Local Agent Host file handles do not block the update.

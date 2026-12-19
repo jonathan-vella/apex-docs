@@ -97,7 +97,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center">
             <div className="min-w-0 space-y-6">
               <div className="inline-flex items-center gap-2 border border-fd-border bg-fd-card px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
-                <span>APEX v1.8.0</span>
+                <span>APEX v1.9.0</span>
                 <span aria-hidden="true">/</span>
                 <span className="normal-case text-fd-foreground">apex@apex-plugins</span>
               </div>

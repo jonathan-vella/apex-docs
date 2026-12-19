@@ -14,6 +14,7 @@ Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between
 | Check | Expected state |
 | --- | --- |
 | Plugin install | `microsoft-docs`, `azure`, `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` load from the host plugin store |
+| Copilot CLI | `>=1.0.128` for Agent Plugins 1.1.0 |
 | Node.js | `26 LTS` (`>=26.13.1`) on `PATH` |
 | Python + SQLite FTS5 | `>=3.15.0` with `fts5` compile option enabled |
 | `apex-mcp` | Local stdio server responds with 8 tools |
@@ -31,7 +32,7 @@ Run `/apex-health` whenever you install APEX, upgrade the plugin, switch between
 
 **Cause.** VS Code's Local Agent Host holds open file handles inside `~/.copilot/installed-plugins/` on Windows.
 
-**Fix.** Close all VS Code and GitHub Copilot App windows, run `copilot plugin update apex@apex-plugins` (or `uninstall`) in PowerShell, then reopen VS Code. If updated agents or MCP tools do not appear right away, open the Command Palette and run **Developer: Restart Local Agent Host**.
+**Fix.** Close all VS Code and GitHub Copilot App windows. Run the v1.9.0 setup script's `-Update` or `--update` option to update both prerequisites and all four APEX packages. For a manual update, update all six installed package references and use `copilot plugin install` for any missing package. Then reopen VS Code. If updated agents or MCP tools do not appear right away, open the Command Palette and run **Developer: Restart Local Agent Host**.
 
 ### Windows vs. WSL2 mismatch
 

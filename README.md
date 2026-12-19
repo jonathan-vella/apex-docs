@@ -1,6 +1,8 @@
 # APEX documentation
 
-Fumadocs and Next.js static documentation site for the four-package [APEX v1.8.0 plugin set](https://github.com/jonathan-vella/apex-plugins), served at `https://apexops.pro`.
+Fumadocs and Next.js static documentation site for the four-package [APEX v1.9.0 plugin set](https://github.com/jonathan-vella/apex-plugins), served at `https://apexops.pro`.
+
+The maintained docs target APEX v1.9.0. The Architecture Explorer, published schemas, and source review record are pinned to `apex-plugins` v1.9.0 at `5debed2ff9078b47ce3e9d93d981cf5ea6e23044`.
 
 The legacy Astro Starlight site is preserved on the `legacy-astro` branch and `legacy-astro-final` tag, and its import provenance remains recorded in [migration-source.json](migration-source.json).
 

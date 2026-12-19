@@ -17,8 +17,9 @@ const HOST_OPTIONS: HostOption[] = [
   {
     id: "cli",
     label: "Copilot CLI",
-    summary: "Install both mandatory prerequisites and all four APEX packages with Copilot CLI 1.0.115+.",
+    summary: "Install both mandatory prerequisites and all four APEX packages with Copilot CLI 1.0.128+.",
     commands: [
+      "copilot plugin marketplace add github/awesome-copilot",
       "copilot plugin install microsoft-docs@awesome-copilot",
       "copilot plugin install azure@awesome-copilot",
       "copilot plugin marketplace add jonathan-vella/apex-plugins",
@@ -35,6 +36,7 @@ const HOST_OPTIONS: HostOption[] = [
     label: "VS Code",
     summary: "Install once with Copilot CLI, then reload VS Code.",
     commands: [
+      "copilot plugin marketplace add github/awesome-copilot",
       "copilot plugin install microsoft-docs@awesome-copilot",
       "copilot plugin install azure@awesome-copilot",
       "copilot plugin marketplace add jonathan-vella/apex-plugins",
@@ -50,6 +52,7 @@ const HOST_OPTIONS: HostOption[] = [
     label: "Copilot App",
     summary: "Install once with Copilot CLI, then open a repository in GitHub Copilot App.",
     commands: [
+      "copilot plugin marketplace add github/awesome-copilot",
       "copilot plugin install microsoft-docs@awesome-copilot",
       "copilot plugin install azure@awesome-copilot",
       "copilot plugin marketplace add jonathan-vella/apex-plugins",

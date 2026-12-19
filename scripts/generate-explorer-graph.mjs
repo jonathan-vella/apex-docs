@@ -187,15 +187,22 @@ for (const [toolName, description] of apexTools) {
   edges.push({ from: "mcp:apex-mcp", to: id, type: "exposes" });
 }
 
+const hookPath = paths.includes("plugins/apex/hooks.json")
+  ? "plugins/apex/hooks.json"
+  : "plugins/apex/com.github.copilot/hooks/hooks.json";
+if (!paths.includes(hookPath)) {
+  throw new Error(`Missing APEX hook manifest at ${repo}@${tag}.`);
+}
+
 nodes.push({
   id: "hook:pretool-guard",
   category: "hook",
   label: "pretool-guard.mjs",
   description:
     "PreToolUse guard for 7 upstream Azure workflows, repo-root azd files, Step 6 deployment, and co-located IaC paths.",
-  path: "plugins/apex/com.github.copilot/hooks/hooks.json",
+  path: hookPath,
   links: {
-    source: sourceLink("plugins/apex/com.github.copilot/hooks/hooks.json"),
+    source: sourceLink(hookPath),
   },
 });
 edges.push(
