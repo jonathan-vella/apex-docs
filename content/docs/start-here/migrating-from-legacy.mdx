@@ -30,11 +30,10 @@ copilot plugin install microsoft-docs@awesome-copilot
 copilot plugin install azure@awesome-copilot
 ```
 
-2. Register the APEX marketplace, update or install the core package, and install the three companions:
+2. Register the APEX marketplace and install the four APEX packages:
 
 ```bash
 copilot plugin marketplace add jonathan-vella/apex-plugins
-copilot plugin update apex@apex-plugins
 copilot plugin install apex@apex-plugins
 copilot plugin install apex-diagrams@apex-plugins
 copilot plugin install apex-rfi-rfp@apex-plugins
@@ -48,7 +47,7 @@ copilot plugin list
 
 ## Automated migration
 
-The v1.9.0 setup scripts verify Copilot CLI `1.0.128` or newer, install both upstream prerequisites and all four APEX packages, and update or uninstall the full package set.
+The v1.9.0 setup scripts verify Copilot CLI `1.0.128` or newer, install both upstream prerequisites and all four APEX packages, and provide update and uninstall options.
 
 ```bash
 # Windows
@@ -58,6 +57,8 @@ The v1.9.0 setup scripts verify Copilot CLI `1.0.128` or newer, install both ups
 ./setup-macos.sh --update
 ./setup-linux.sh --update
 ```
+
+The setup scripts are optional. To update every plugin installed through Copilot CLI, including both `awesome-copilot` prerequisites and all four APEX packages, run `copilot plugin update --all`. Run `copilot plugin list` to verify the result. This command updates all installed plugins, not only APEX.
 
 See [Host setup](/docs/start-here/host-setup/#automated-setup-scripts) to download the `v1.9.0` scripts.
 

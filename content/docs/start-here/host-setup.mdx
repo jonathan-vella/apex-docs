@@ -86,6 +86,19 @@ chmod +x setup-linux.sh
 
 On Linux (including Azure Linux WSL), runtimes newer than distribution packages are installed under `~/.local` instead of replacing system packages.
 
+## Update installed plugins
+
+Update every plugin in the active host's Copilot CLI plugin store:
+
+```bash
+copilot plugin update --all
+copilot plugin list
+```
+
+The command updates all installed plugins, including all four APEX packages and both required `awesome-copilot` packages. It is not limited to APEX. Use `copilot plugin list` to verify the installed packages after the update.
+
+On Windows, close VS Code and GitHub Copilot App before updating to avoid Local Agent Host file locks. Reopen them afterward and restart Local Agent Host if updated agents or MCP tools do not appear.
+
 ## Supported hosts
 
 ### GitHub Copilot CLI
@@ -108,7 +121,7 @@ Open your repository in Copilot App after running the Copilot CLI install comman
 
 Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and `az login` / `gh auth` token caches. Pick one host per workspace and do not mix native Windows and WSL2 runs on the same checkout.
 
-When updating or uninstalling `apex@apex-plugins` on Windows, close all VS Code and GitHub Copilot App windows first so the Local Agent Host does not hold open file locks inside `~/.copilot/installed-plugins/`. After reopening VS Code, run **Developer: Restart Local Agent Host** from the Command Palette if updated agents or MCP tools do not appear immediately.
+When updating plugins or uninstalling `apex@apex-plugins` on Windows, close all VS Code and GitHub Copilot App windows first so the Local Agent Host does not hold open file handles inside `~/.copilot/installed-plugins/`. After reopening VS Code, run **Developer: Restart Local Agent Host** from the Command Palette if updated agents or MCP tools do not appear immediately.
 
 ### macOS
 

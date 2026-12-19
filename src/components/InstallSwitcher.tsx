@@ -29,7 +29,7 @@ const HOST_OPTIONS: HostOption[] = [
       "copilot plugin install apex-ops@apex-plugins",
       "copilot plugin list",
     ].join("\n"),
-    note: "Installs the prerequisite and APEX packages into ~/.copilot/installed-plugins/ for your active host.",
+    note: "Installs packages for your active host. To update every installed plugin later, including all APEX and awesome-copilot packages, run copilot plugin update --all, then copilot plugin list.",
   },
   {
     id: "vscode",
@@ -45,7 +45,7 @@ const HOST_OPTIONS: HostOption[] = [
       "copilot plugin install apex-rfi-rfp@apex-plugins",
       "copilot plugin install apex-ops@apex-plugins",
     ].join("\n"),
-    note: "VS Code discovers the shared ~/.copilot/installed-plugins/ store automatically. Do not install a second copy inside VS Code.",
+    note: "VS Code discovers the shared ~/.copilot/installed-plugins/ store automatically. Update every installed plugin with copilot plugin update --all, verify with copilot plugin list, and do not install a second copy inside VS Code.",
   },
   {
     id: "app",
@@ -61,7 +61,7 @@ const HOST_OPTIONS: HostOption[] = [
       "copilot plugin install apex-rfi-rfp@apex-plugins",
       "copilot plugin install apex-ops@apex-plugins",
     ].join("\n"),
-    note: "Copilot App reads the same ~/.copilot/installed-plugins/ store. Start a session and invoke APEX or /apex-health.",
+    note: "Copilot App reads the same ~/.copilot/installed-plugins/ store. Update every installed plugin with copilot plugin update --all, verify with copilot plugin list, then start a session and invoke APEX or /apex-health.",
   },
 ];
 

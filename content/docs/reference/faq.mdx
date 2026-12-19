@@ -37,4 +37,11 @@ Live policy responses stay in `${XDG_STATE_HOME:-~/.local/state}/apex/policy/<wo
 
 ## How do I update APEX?
 
-Run the v1.9.0 setup script with its update option, or update all six installed package references: the two `awesome-copilot` prerequisites, `apex`, and the three companions. Use `copilot plugin install <package-reference>` for a package that is not installed, then run `/apex-health`. On Windows, close VS Code and Copilot App before updating so Local Agent Host file handles do not block the update.
+Run:
+
+```bash
+copilot plugin update --all
+copilot plugin list
+```
+
+This updates every installed Copilot CLI plugin, including the four APEX packages and both required `awesome-copilot` prerequisites. There is no APEX-only filter. Run `/apex-health` after verifying the package list. On Windows, close VS Code and Copilot App before updating so Local Agent Host file handles do not block the update.
