@@ -25,7 +25,18 @@ For one-command setup, use the maintained Windows, macOS, or Linux script in [Ho
 
 Do not install a second copy inside VS Code after installing through Copilot CLI. Duplicate installs cause conflicting agent registrations.
 
-## 2. Verify runtime health
+## 2. Update installed plugins
+
+Run this command from any host that uses the shared Copilot CLI plugin store:
+
+```bash
+copilot plugin update --all
+copilot plugin list
+```
+
+`copilot plugin update --all` updates every installed Copilot CLI plugin. This includes all four installed APEX packages and both `awesome-copilot` prerequisite packages. It does not provide an APEX-only filter.
+
+## 3. Verify runtime health
 
 Open any repository in Copilot CLI, VS Code, or Copilot App and run:
 
@@ -47,7 +58,7 @@ Azure CLI login is probed only when you request it:
 /apex-health checkAz=true
 ```
 
-## 3. Start a workflow
+## 4. Start a workflow
 
 Pick an entry point based on your task:
 

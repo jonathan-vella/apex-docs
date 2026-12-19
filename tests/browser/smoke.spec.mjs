@@ -29,6 +29,8 @@ test.describe("APEX Fumadocs static export verification", () => {
       "copilot plugin install apex-diagrams@apex-plugins",
       "copilot plugin install apex-rfi-rfp@apex-plugins",
       "copilot plugin install apex-ops@apex-plugins",
+      "copilot plugin update --all",
+      "copilot plugin list",
     ]) {
       await expect(switcher).toContainText(command);
     }
