@@ -191,7 +191,7 @@ test.describe("APEX Fumadocs static export verification", () => {
     await expect(explorer.getByRole("button", { name: /apex_cost/i })).toBeVisible();
   });
 
-  test("Skills and slash commands reference page renders four-package v1.8 workflows", async ({
+  test("Skills and slash commands reference page renders four-package workflows", async ({
     page,
   }) => {
     await page.goto("/docs/reference/skills/");

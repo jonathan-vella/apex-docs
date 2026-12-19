@@ -3,14 +3,18 @@ title: APEX documentation
 description: Install and run the APEX Agent Plugin for Azure platform engineering in GitHub Copilot.
 ---
 
-APEX v1.8.0 is a set of four GitHub Copilot packages. It coordinates Azure requirements, architecture, governance, Bicep or Terraform generation, and gated deployment from your existing repository.
+APEX v1.9.0 is a set of four GitHub Copilot packages. It coordinates Azure requirements, architecture, governance, Bicep or Terraform generation, and gated deployment from your existing repository.
+
+## APEX v1.9.0
+
+APEX adopts the Agent Plugins 1.1.0 migration merged in [`jonathan-vella/apex#891`](https://github.com/jonathan-vella/apex/pull/891). The four package manifests, `mcp.json`, and the core plugin's root `hooks.json` validate against the official schemas. Copilot CLI 1.0.128 or newer is required. The two `awesome-copilot` prerequisites and all APEX packages remain mandatory.
 
 ## Where to start
 
 - [Quickstart](/docs/start-here/quickstart/): Install two upstream prerequisites and four APEX packages, then run `/apex-health`.
 - [Host setup](/docs/start-here/host-setup/): Configure VS Code, GitHub Copilot CLI, or GitHub Copilot App on Windows, WSL2, Linux, or macOS.
 - [Repo onboarding](/docs/start-here/repo-onboarding/): Add optional governance baselines, hooks, and CI checks with `/apex-onboard`.
-- [Migrating from legacy APEX](/docs/start-here/migrating-from-legacy/): Move from `apex-accelerator`, or migrate the v1.7 plugin, to the v1.8.0 package set.
+- [Migrating from legacy APEX](/docs/start-here/migrating-from-legacy/): Move from `apex-accelerator`, or migrate the v1.7 or v1.8 package set, to v1.9.0.
 
 ## Core workflows
 
@@ -22,5 +26,5 @@ APEX v1.8.0 is a set of four GitHub Copilot packages. It coordinates Azure requi
 ## Reference and architecture
 
 - [Skills and slash commands](/docs/reference/skills/): Browse all 8 `/apex-*` workflows and 18 original skills across four packages.
-- [APEX v1.8.0 architecture](/docs/architecture/plugin-architecture/): Inspect the package layout, trust boundary, enterprise SHA pinning, and all 21 JSON schemas.
+- [APEX v1.9.0 architecture](/docs/architecture/plugin-architecture/): Inspect the package layout, trust boundary, root hook, enterprise SHA pinning, and all 21 JSON schemas.
 - [Architecture Explorer](/docs/architecture/explorer/): Search the interactive graph generated from `jonathan-vella/apex-plugins`.

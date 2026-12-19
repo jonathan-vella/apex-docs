@@ -3,9 +3,9 @@ title: Glossary
 description: Key terms used across APEX vNext workflows, MCP tools, and storage contracts.
 ---
 
-## APEX v1.8.0 package set
+## APEX v1.9.0 package set
 
-Four packages from `jonathan-vella/apex-plugins`: `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops`.
+Four Agent Plugins 1.1.0 packages from `jonathan-vella/apex-plugins`: `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops`.
 
 ## `apex-mcp`
 
@@ -13,7 +13,7 @@ The only bundled MCP server. It runs as local Node stdio and exposes 8 tools: `a
 
 ## Required upstream plugins
 
-`microsoft-docs@awesome-copilot` and `azure@awesome-copilot`. APEX v1.8.0 relies on these packages instead of copied upstream `apex-*` skills.
+`microsoft-docs@awesome-copilot` and `azure@awesome-copilot`. APEX v1.9.0 relies on these packages instead of copied upstream `apex-*` skills.
 
 ## Azure Verified Modules (AVM)
 
@@ -29,7 +29,7 @@ One of the 12 internal APEX agents (`requirements`, `architect`, `design`, `gove
 
 ## `pretool-guard.mjs`
 
-The `preToolUse` hook that guards seven named upstream workflows, repo-root `azure.yaml` and `.azure` paths, `azd init`, co-located IaC configuration, and the approved Step 6 provision boundary.
+The root `hooks.json` `PreToolUse` handler that guards seven named upstream workflows, repo-root `azure.yaml` and `.azure` paths, `azd init`, co-located IaC configuration, and the approved Step 6 provision boundary.
 
 ## `rubber-duck`
 

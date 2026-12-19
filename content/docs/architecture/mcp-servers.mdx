@@ -3,7 +3,7 @@ title: Local apex-mcp server
 description: Reference for the single local stdio apex-mcp server and its 8 tools.
 ---
 
-`plugins/apex/mcp.json` registers one local stdio server, `apex-mcp`. It starts with Node from `${PLUGIN_ROOT}/server/dist/index.mjs`. APEX v1.8.0 does not register `apex-azure-mcp` and has no background `npx` Azure launcher.
+`plugins/apex/mcp.json` uses the Agent Plugins 1.1.0 MCP schema and registers one local stdio server, `apex-mcp`. It starts with Node from `${PLUGIN_ROOT}/server/dist/index.mjs`. APEX v1.9.0 does not register `apex-azure-mcp` and has no background `npx` Azure launcher. The official schema accepts the MCP configuration, and the release smoke tests call the server through Copilot CLI and Copilot App.
 
 ## `apex-mcp` (8 tools)
 

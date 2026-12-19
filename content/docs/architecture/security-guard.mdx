@@ -3,7 +3,7 @@ title: Security and pretool-guard.mjs
 description: How APEX guards upstream workflows, repository paths, previews, and Step 6 provisioning.
 ---
 
-APEX applies local `preToolUse` guards and an explicit Step 6 approval gate. Read-only analysis, diagrams, and previews remain available before Step 6. Provisioning does not.
+APEX registers `pretool-guard.mjs` from the core plugin's root `hooks.json` using the Agent Plugins 1.1.0 `PreToolUse` contract. The guard works with an explicit Step 6 approval gate. Read-only analysis, diagrams, and previews remain available before Step 6. Provisioning does not.
 
 ## Layered controls
 

@@ -1,17 +1,18 @@
 ---
-title: Migrating to APEX v1.8.0
-description: Move from apex-accelerator or the monolithic v1.7 plugin to the APEX v1.8.0 package set.
+title: Migrating to APEX v1.9.0
+description: Move from apex-accelerator or an older APEX installation to the Agent Plugins 1.1.0 package set.
 ---
 
 Legacy APEX required cloning the `apex-accelerator` template repository and running inside a pinned dev container with copied `.github/agents/`, `.github/instructions/`, and `.github/skills/` folders.
 
-APEX v1.8.0 replaces that model with four packages. The `apex` package owns the orchestrator, 12 hidden specialists, core skills, guard, and local MCP server. Companion packages own Python diagrams, RFI/RFP workflows, and operations skills.
+APEX v1.9.0 replaces that model with four Agent Plugins 1.1.0 packages. The `apex` package owns the orchestrator, 12 hidden specialists, core skills, root guard, and local MCP server. Companion packages own Python diagrams, RFI/RFP workflows, and operations skills.
 
 ## What changed
 
-| Area | APEX v1.7 or `apex-accelerator` | APEX v1.8.0 |
+| Area | APEX v1.7 or `apex-accelerator` | APEX v1.9.0 |
 | --- | --- | --- |
-| Distribution | Template repo or monolithic plugin | Two upstream prerequisites plus four packages |
+| Distribution | Template repo or monolithic plugin | Two `awesome-copilot` prerequisites plus four packages |
+| Plugin contract | Earlier plugin and hook layouts | Agent Plugins 1.1.0 manifests, `mcp.json`, and root `hooks.json` |
 | Dev container | Required for tools and scripts | Optional; runs natively on Windows, WSL2, Linux, macOS |
 | Updates | Manual sync or single-package update | Managed host update for all installed packages |
 | Agents | Multiple visible numbered agents (`01-Orchestrator`, `02-Requirements`, etc.) | One visible `APEX` orchestrator + 12 hidden specialists + `rubber-duck` |
@@ -19,16 +20,17 @@ APEX v1.8.0 replaces that model with four packages. The `apex` package owns the 
 | MCP servers | `apex-mcp` plus an Azure background launcher | One local stdio `apex-mcp`; `apex_cost fetch_catalog` alone may call Azure Retail Prices |
 | Repo setup | Mandatory template files | Opt-in `/apex-onboard` modules |
 
-## Manual v1.7 to v1.8 migration
+## Manual migration
 
-1. Install both mandatory upstream prerequisites:
+1. Use Copilot CLI `1.0.128` or newer, register the required marketplace, and install both mandatory upstream prerequisites:
 
 ```bash
+copilot plugin marketplace add github/awesome-copilot
 copilot plugin install microsoft-docs@awesome-copilot
 copilot plugin install azure@awesome-copilot
 ```
 
-2. Update the core package and install the three companions:
+2. Register the APEX marketplace, update or install the core package, and install the three companions:
 
 ```bash
 copilot plugin marketplace add jonathan-vella/apex-plugins
@@ -40,13 +42,13 @@ copilot plugin install apex-ops@apex-plugins
 copilot plugin list
 ```
 
-3. Run `/apex-health`. Remove any workspace `apex-azure-mcp` registration and copied upstream `apex-*` skill folders after the health check passes. Keep your `agent-output/<project>/` and existing IaC.
+3. Run `/apex-health`. Remove any workspace `apex-azure-mcp` registration and copied upstream `apex-*` skill folders after the health check passes. The installed core package supplies its root `hooks.json`; do not add a separate Copilot extension hook. Keep your `agent-output/<project>/` and existing IaC.
 4. Keep `azure.yaml` beside the project IaC at `infra/bicep/<project>/azure.yaml` or `infra/terraform/<project>/azure.yaml`, with `infra.path: .`. Remove or migrate repo-root `azure.yaml`, `.azure`, and `.azure/plan.md`. Do not run `azd init` at the repository root.
 5. Run `/apex-onboard` if you want optional governance, hooks, or CI modules.
 
 ## Automated migration
 
-The v1.8.0 setup scripts install both upstream prerequisites and all four APEX packages. They also update or uninstall the full package set.
+The v1.9.0 setup scripts verify Copilot CLI `1.0.128` or newer, install both upstream prerequisites and all four APEX packages, and update or uninstall the full package set.
 
 ```bash
 # Windows
@@ -57,7 +59,7 @@ The v1.8.0 setup scripts install both upstream prerequisites and all four APEX p
 ./setup-linux.sh --update
 ```
 
-See [Host setup](/docs/start-here/host-setup/#automated-setup-scripts) to download the pinned `v1.8.0` scripts.
+See [Host setup](/docs/start-here/host-setup/#automated-setup-scripts) to download the `v1.9.0` scripts.
 
 ## Migrating an `apex-accelerator` clone
 

@@ -1,15 +1,16 @@
 ---
 title: Quickstart
-description: Install the APEX v1.8.0 prerequisites and four packages, then verify your environment.
+description: Install the APEX v1.9.0 prerequisites and four packages, then verify your environment.
 ---
 
 Install APEX through GitHub Copilot CLI. VS Code and GitHub Copilot App read the same `~/.copilot/installed-plugins/` directory automatically.
 
 ## 1. Install prerequisites and packages
 
-Run these commands in a terminal with GitHub Copilot CLI `1.0.115` or newer. The `microsoft-docs` and `azure` plugins are mandatory upstream prerequisites.
+Run these commands in a terminal with GitHub Copilot CLI `1.0.128` or newer. APEX v1.9.0 uses Agent Plugins 1.1.0. The `microsoft-docs` and `azure` plugins are mandatory upstream prerequisites.
 
 ```bash
+copilot plugin marketplace add github/awesome-copilot
 copilot plugin install microsoft-docs@awesome-copilot
 copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
