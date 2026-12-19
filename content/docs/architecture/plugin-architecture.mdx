@@ -66,10 +66,10 @@ The 23 copied upstream `apex-*` skills from earlier releases are retired. APEX k
 
 ## Enterprise immutable SHA pinning
 
-For regulated or team repositories, pin `apex-plugins` to an immutable peeled commit SHA in `.github/copilot/settings.json`. Resolve a published release tag's peeled commit SHA before selecting it. The current published v1.8.0 example remains:
+For regulated or team repositories, pin `apex-plugins` to an immutable peeled commit SHA in `.github/copilot/settings.json`. Resolve the v1.9.0 release tag's peeled commit SHA with:
 
 ```bash
-git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.8.0^{}'
+git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.9.0^{}'
 ```
 
 Then configure `.github/copilot/settings.json`:
@@ -80,7 +80,7 @@ Then configure `.github/copilot/settings.json`:
     "apex-plugins": {
       "source": "github",
       "repo": "jonathan-vella/apex-plugins",
-      "ref": "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3"
+      "ref": "5debed2ff9078b47ce3e9d93d981cf5ea6e23044"
     }
   },
   "enabledPlugins": {

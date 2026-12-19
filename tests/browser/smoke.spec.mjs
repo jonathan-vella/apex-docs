@@ -143,9 +143,9 @@ test.describe("APEX Fumadocs static export verification", () => {
     const graphRes = await request.get("/architecture-explorer-graph.json");
     expect(graphRes.status()).toBe(200);
     const graph = await graphRes.json();
-    expect(sourcePin.tag).toBe("v1.8.0");
+    expect(sourcePin.tag).toBe("v1.9.0");
     expect(sourcePin.commit).toBe(
-      "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3",
+      "5debed2ff9078b47ce3e9d93d981cf5ea6e23044",
     );
     expect(graph.sourceTag).toBe(sourcePin.tag);
     expect(graph.sourceCommit).toBe(sourcePin.commit);
